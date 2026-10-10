@@ -1,4 +1,4 @@
-English · [[简体中文|Updates-and-Backups-zh-CN]]
+English · [[简体中文|Updates-and-Backups-zh-CN]] · [[日本語|Updates-and-Backups-ja-JP]]
 
 # Updates and Backups
 

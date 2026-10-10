@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Troubleshooting) · 简体中文
+[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Troubleshooting) · 简体中文 · [[日本語|Troubleshooting-ja-JP]]
 
 # 故障排查
 

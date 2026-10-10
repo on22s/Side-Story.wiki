@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Voices) · 简体中文
+[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Voices) · 简体中文 · [[日本語|Voices-ja-JP]]
 
 # 选择与管理声音
 

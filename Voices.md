@@ -1,4 +1,4 @@
-English · [[简体中文|Voices-zh-CN]]
+English · [[简体中文|Voices-zh-CN]] · [[日本語|Voices-ja-JP]]
 
 # Choose and manage voices
 

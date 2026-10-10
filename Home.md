@@ -1,4 +1,4 @@
-English · [[简体中文|Home-zh-CN]]
+English · [[简体中文|Home-zh-CN]] · [[日本語|Home-ja-JP]]
 
 # Alexandria Audiobook Nya
 

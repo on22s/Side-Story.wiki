@@ -1,4 +1,4 @@
-English · [[简体中文|Scripts-and-Review-zh-CN]]
+English · [[简体中文|Scripts-and-Review-zh-CN]] · [[日本語|Scripts-and-Review-ja-JP]]
 
 # Scripts and review
 

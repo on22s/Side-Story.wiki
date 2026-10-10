@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Acknowledgements) · 简体中文
+[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Acknowledgements) · 简体中文 · [[日本語|Acknowledgements-ja-JP]]
 
 # 致谢
 

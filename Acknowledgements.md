@@ -1,4 +1,4 @@
-English · [[简体中文|Acknowledgements-zh-CN]]
+English · [[简体中文|Acknowledgements-zh-CN]] · [[日本語|Acknowledgements-ja-JP]]
 
 # Acknowledgements
 

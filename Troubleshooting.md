@@ -1,4 +1,4 @@
-English · [[简体中文|Troubleshooting-zh-CN]]
+English · [[简体中文|Troubleshooting-zh-CN]] · [[日本語|Troubleshooting-ja-JP]]
 
 # Troubleshooting
 

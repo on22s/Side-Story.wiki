@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Installation) · 简体中文
+[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Installation) · 简体中文 · [[日本語|Installation-ja-JP]]
 
 # 安装
 

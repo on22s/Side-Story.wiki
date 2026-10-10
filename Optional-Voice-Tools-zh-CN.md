@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Optional-Voice-Tools) · 简体中文
+[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Optional-Voice-Tools) · 简体中文 · [[日本語|Optional-Voice-Tools-ja-JP]]
 
 # 可选声音工具
 

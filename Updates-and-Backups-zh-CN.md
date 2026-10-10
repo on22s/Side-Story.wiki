@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Updates-and-Backups) · 简体中文
+[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Updates-and-Backups) · 简体中文 · [[日本語|Updates-and-Backups-ja-JP]]
 
 # 更新与备份
 

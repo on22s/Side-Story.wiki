@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Rendering-and-Export) · 简体中文
+[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Rendering-and-Export) · 简体中文 · [[日本語|Rendering-and-Export-ja-JP]]
 
 # 渲染、编辑与导出音频
 

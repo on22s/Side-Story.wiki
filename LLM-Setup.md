@@ -1,4 +1,4 @@
-English · [[简体中文|LLM-Setup-zh-CN]]
+English · [[简体中文|LLM-Setup-zh-CN]] · [[日本語|LLM-Setup-ja-JP]]
 
 # LLM Setup
 

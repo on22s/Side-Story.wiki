@@ -1,4 +1,4 @@
-English · [[简体中文|Installation-zh-CN]]
+English · [[简体中文|Installation-zh-CN]] · [[日本語|Installation-ja-JP]]
 
 # Installation
 

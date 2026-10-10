@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Scripts-and-Review) · 简体中文
+[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Scripts-and-Review) · 简体中文 · [[日本語|Scripts-and-Review-ja-JP]]
 
 # 脚本与审校
 

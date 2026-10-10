@@ -1,4 +1,4 @@
-English · [[简体中文|First-Audiobook-zh-CN]]
+English · [[简体中文|First-Audiobook-zh-CN]] · [[日本語|First-Audiobook-ja-JP]]
 
 # Make your first audiobook
 

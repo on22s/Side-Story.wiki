@@ -1,4 +1,4 @@
-[[English|First-Audiobook]] · 简体中文
+[[English|First-Audiobook]] · 简体中文 · [[日本語|First-Audiobook-ja-JP]]
 
 # 制作第一本有声书
 

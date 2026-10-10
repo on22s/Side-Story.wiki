@@ -1,6 +1,6 @@
 **Alexandria Audiobook Nya**
 
-[[English|Home]] · [[简体中文|Home-zh-CN]]
+[[English|Home]] · [[简体中文|Home-zh-CN]] · [[日本語|Home-ja-JP]]
 
 ### English
 
@@ -31,3 +31,17 @@
 - [[更新与备份|Updates-and-Backups-zh-CN]]
 - [[故障排查|Troubleshooting-zh-CN]]
 - [[致谢|Acknowledgements-zh-CN]]
+
+### 日本語
+
+- [[ホーム|Home-ja-JP]]
+- [[インストール|Installation-ja-JP]]
+- [[最初のオーディオブック|First-Audiobook-ja-JP]]
+- [[LLMの設定|LLM-Setup-ja-JP]]
+- [[スクリプトと確認|Scripts-and-Review-ja-JP]]
+- [[声の選択と管理|Voices-ja-JP]]
+- [[音声生成と書き出し|Rendering-and-Export-ja-JP]]
+- [[任意の音声ツール|Optional-Voice-Tools-ja-JP]]
+- [[更新とバックアップ|Updates-and-Backups-ja-JP]]
+- [[トラブルシューティング|Troubleshooting-ja-JP]]
+- [[謝辞|Acknowledgements-ja-JP]]

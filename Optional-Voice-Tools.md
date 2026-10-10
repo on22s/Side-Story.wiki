@@ -1,4 +1,4 @@
-English · [[简体中文|Optional-Voice-Tools-zh-CN]]
+English · [[简体中文|Optional-Voice-Tools-zh-CN]] · [[日本語|Optional-Voice-Tools-ja-JP]]
 
 # Optional Voice Tools
 

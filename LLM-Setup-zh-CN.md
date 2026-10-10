@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/LLM-Setup) · 简体中文
+[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/LLM-Setup) · 简体中文 · [[日本語|LLM-Setup-ja-JP]]
 
 # LLM 设置
 

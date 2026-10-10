@@ -1,4 +1,4 @@
-English · [[简体中文|Rendering-and-Export-zh-CN]]
+English · [[简体中文|Rendering-and-Export-zh-CN]] · [[日本語|Rendering-and-Export-ja-JP]]
 
 # Render, edit, and export audio
 
