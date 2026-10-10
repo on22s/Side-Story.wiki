@@ -1,3 +1,5 @@
+English · [[简体中文|Installation-zh-CN]]
+
 # Installation
 
 Use Pinokio for the usual desktop setup. The basic install includes the audiobook app and local Qwen3-TTS runtime. You can complete **Setup → Script → Voices → Editor → Result** without the native Voice Tools add-on.
