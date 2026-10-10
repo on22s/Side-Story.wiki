@@ -1,3 +1,5 @@
+English · [[简体中文|Optional-Voice-Tools-zh-CN]]
+
 # Optional Voice Tools
 
 You do not need native Voice Tools to make a basic audiobook. Start with [[First Audiobook|First-Audiobook]] and [[Voices|Voices]]. Install the add-on when you need the native Preparer/Voice Lab stages or Pinokio's bundled local LLM launchers.
