@@ -2,67 +2,58 @@ English · [[简体中文|First-Audiobook-zh-CN]]
 
 # Make your first audiobook
 
-This walkthrough takes one book through the five numbered tabs: **Setup → Script → Voices → Editor → Result**. Start with a short text so you can check the voices and workflow before committing to a whole book.
+**First goal: one short English narration, one Ryan preset, one checked MP3.** Use this [original three-sentence sample](https://github.com/on22s/alexandria-audiobook-nya/blob/7293adbc2c400f0e483a44de51668b1694bfca1b/docs/samples/first-audiobook.txt) before uploading a whole book. Open the file and use **Download raw file**, or copy its text into a UTF-8 file named `first-audiobook.txt`.
 
-Need the app first? See [[Installation|Installation]]. For the full guide, return to [[Home|Home]].
+> The rain stopped just before dawn. A small bird landed on the garden gate. By the time the kettle sang, the sky was bright.
 
-## Before you start
+The sample is original text supplied with these docs under the repository's MIT license. It contains no dialogue, so you can learn the workflow with just a narrator.
 
-- Have a `.txt`, `.md`, or `.epub` book file. Use material you have permission to process and distribute.
-- Set up an LLM for script annotation, or choose the manual copy-and-paste workflow described in [[LLM Setup|LLM-Setup]].
-- Decide where processing happens. A remote LLM receives the text sent for annotation and review; external TTS receives synthesis requests. Check the selected providers before starting.
-- Keep the original book. A generated script and a finished audio file are not substitutes for the source.
+## 1. Setup
 
-## 1. Save your setup
+Connect an already running LLM using [LLM Setup](https://github.com/on22s/alexandria-audiobook-nya/wiki/LLM-Setup). Use **Test Connection**, then **Save Configuration**; testing alone does not save. Set **TTS Mode → Local Model (built in)**, **Device → Auto (best available)**, and **TTS Language → English**. Set **Runs on this machine's GPU?** accurately. Save again after edits.
 
-In **Setup**, configure the LLM. For an API connection, use **Test Connection**; for manual transport, skip that test and save your settings. For a straightforward first render, choose local TTS, start with the device set to `auto`, and select the language of the book. Set **Runs on this machine's GPU?** accurately for your LLM profile so the app can coordinate local GPU work.
+**Checkpoint:** the connection test succeeds and the configuration save is confirmed.
 
-Click **Save Configuration**. If the LLM is not ready, follow [[LLM Setup|LLM-Setup]] before continuing. Leave advanced batching and prompt controls at their current defaults for your first short test.
+![Five-step workflow map, not an application screenshot](https://raw.githubusercontent.com/on22s/alexandria-audiobook-nya/7293adbc2c400f0e483a44de51668b1694bfca1b/docs/images/first-audiobook-en.svg)
 
-## 2. Turn the book into a script
+*The map shows the sequence and checkpoints; it is not evidence of a completed generation.*
 
-1. Open **Script** and use **Select Book/Novel (Text, Markdown, or EPUB)**. Choosing a file uploads it automatically. Wait for the upload result. EPUB is converted to text.
-2. If appropriate, enter the exact character name in **First-person narrator (optional)**. The name must occur at least three times in the prepared source to pass validation. Leave it blank for other books.
-3. Check **Strip known translator front matter**. It is enabled initially and removes recognized non-story boilerplate before generation. Turn it off if you need that material retained.
-4. With an API-connected LLM, use **Test this book with the LLM** for a book-specific check. Then select **Generate Annotated Script**. In manual transport, test a short excerpt through normal generation and follow the requests.
-5. Watch **Generation Logs**. In manual transport, use each **Your turn** request, paste the model's answer into **Model reply**, and select **Submit reply**.
+## 2. Script
 
-Generation separates source text into entries, assigns speakers, and adds delivery directions. Inspect the result; a completed run does not establish that every speaker or word is correct. **Review Script (Optional)** is available for a further LLM review. See [[Scripts and Review|Scripts-and-Review]] for difficult passages, checkpoints, and recovery.
+Choose the sample under **Select Book/Novel (Text, Markdown, or EPUB)**; it uploads automatically. Leave the optional narrator field blank. Click **Generate Annotated Script**.
 
-Under **Saved Scripts**, give the result a distinct name and click **Save Current**. This saves the annotated script and current voice configuration. Save again under a new name after setting up voices if you want a separate version.
+**Checkpoint:** generation finishes, the three sentences are preserved, and the resulting entries are narration. The number of chunks can vary.
 
-## 3. Choose and audition voices
+## 3. Voices
 
-Open **Voices**. Each detected speaker has a card, including the narrator.
+On the narrator card, choose **Custom voice → Ryan**. Leave character style empty. Wait for **saved**.
 
-For a simple first run:
+**Checkpoint:** Ryan remains selected with no unsaved-change warning.
 
-1. Choose **Custom voice** on each card.
-2. Pick a preset such as Ryan, Serena, or Aiden.
-3. Optionally add a persistent character style.
-4. Wait for the voice-save indicator to show **saved**.
+## 4. Editor
 
-Use **Alias of** when two labels should share one voice. If you prefer automatic character descriptions and reference voices, **Generate Personas** uses the configured LLM and local VoiceDesign model; inspect the generated references before rendering.
+Use **Gen** on the first row and listen. If it sounds right, click **Render Pending**.
 
-For your own reference clips, use **Clone voice → Upload**. The import requires the exact transcript, confirmation that you have the right to use the voice, and a usable 3–30 second clip. See [[Voices|Voices]] for the full import requirements and voice-type differences.
+**Checkpoint:** every sample row has playable audio; no row is failed or unfinished. **Text integrity** checks saved text against source, not spoken audio, so listen for missing or repeated words too.
 
-## 4. Render a few lines, then the book
+## 5. Editor → Result
 
-1. Open **Editor**. Use **Gen** beside a few representative rows: narration, dialogue, and a difficult line.
-2. Listen with each row's audio player. Fix the **Speaker**, **Text**, or **Delivery** where needed, then use **Gen** again.
-3. Open **Text integrity** and review any dropped, added, or changed words. This compares saved text with the available source; it does not listen to the audio.
-4. Once the samples sound right, click **Render Pending**.
-5. Check the final batch counts and row statuses. Resolve errors and unfinished rows, then listen to transitions with **Play Sequence**.
+Click **Merge All**. Read the source-text confirmation; cancel and fix unexpected differences. In **Result**, play the result and click **Download MP3**.
 
-**Check Voices** can flag voice drift using the SpeechBrain speaker analysis included in the current app dependencies. A “not measured” result is not a pass; see [[Troubleshooting|Troubleshooting]] if the analysis is unavailable. Listen to the result even when no drift is flagged.
+**Checkpoint:** the downloaded file opens and contains all three sentences, in order. A merge can still create a file after skipping missing/corrupt chunks: check its logs.
 
-## 5. Merge and download
 
-Click **Merge All**. Read the source-text confirmation. Cancel and fix unexpected differences; continue only if you accept the exact text shown or understand why source comparison is unavailable.
+**If a step fails, stop there.** For a connection failure, return to [LLM Setup](https://github.com/on22s/alexandria-audiobook-nya/wiki/LLM-Setup). For first-run TTS downloads or errors, check Pinokio's **Terminal** and [Troubleshooting](https://github.com/on22s/alexandria-audiobook-nya/wiki/Troubleshooting). The first voice render downloads weights if absent; it may take longer than later renders.
 
-In **Result**, wait for the merge outcome, play the audiobook, and use **Download MP3**. Check the log for skipped chunks: a merge can produce a file even when some audio is missing or corrupt.
+Remote LLMs receive annotation text; external TTS receives synthesis inputs. Use books and voices you have permission to process. **Save Current is not a full backup:** it does not preserve Editor-only chunk edits, audio, or exports. [Back up active work](https://github.com/on22s/alexandria-audiobook-nya/wiki/Updates-and-Backups) before switching books.
 
-For chaptered M4B, individual chapter files, or an Audacity editing package, see [[Rendering and Export|Rendering-and-Export]]. Download finished files before switching books.
+### After your first MP3
+
+- [Manual LLM transport and other providers](https://github.com/on22s/alexandria-audiobook-nya/wiki/LLM-Setup)
+- [More voices, aliases, personas, cloning, and LoRA](https://github.com/on22s/alexandria-audiobook-nya/wiki/Voices)
+- [Review, checkpoints, and longer books](https://github.com/on22s/alexandria-audiobook-nya/wiki/Scripts-and-Review)
+- [M4B, chapters, and Audacity export](https://github.com/on22s/alexandria-audiobook-nya/wiki/Rendering-and-Export)
+- [Designer, Dataset, Training, Preparer, Voice Lab, and Reports](https://github.com/on22s/alexandria-audiobook-nya/wiki/Optional-Voice-Tools)
 
 ## Stop and return safely
 
@@ -75,4 +66,4 @@ If something fails, keep the logs and check [[Troubleshooting|Troubleshooting]] 
 
 ## Sources
 
-Checked against shipped main commit `8c7a33cb310ab9264594a09ca27e48271585094f`: [core walkthrough](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md#quick-start), [current interface](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html), [saved-script behavior](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py), and [audio assembly](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/project.py).
+Checked against shipped main commit `8006baa05294139de4d64eb16683b6c77624cb9a`: [core walkthrough](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/README.md#quick-start), [current interface](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/static/index.html), [saved-script behavior](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/routers/scripts_library.py), and [audio assembly](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/project.py).
