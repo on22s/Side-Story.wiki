@@ -1,3 +1,5 @@
+English · [[简体中文|Updates-and-Backups-zh-CN]]
+
 # Updates and Backups
 
 Save your work and make a backup before updating, resetting, moving the installation, or experimenting with a large training/library job. Git tracks application code; it does not back up your generated audiobook project.
