@@ -1,3 +1,5 @@
+English · [[简体中文|Scripts-and-Review-zh-CN]]
+
 # Scripts and review
 
 The **Script** tab turns source prose into an annotated script. Each entry has a speaker, the words to speak, and a delivery instruction. Review the text and casting before a long audio render.
