@@ -6,6 +6,20 @@ The LLM turns source text into an annotated script and supports review and perso
 
 Return to [[Home|Home]] · Before this: [[Installation|Installation]] · Next: [[First Audiobook|First-Audiobook]]
 
+## Start here for the three-sentence sample
+
+If you already have LM Studio running on the same computer as Alexandria with a loaded instruction-following model, use this one connection path:
+
+1. In **Setup**, choose **LLM Location → Local**.
+2. Use **Base URL** `http://localhost:1234/v1` only if it is the address your server actually uses. Enter `local` for **API Key** only when that server requires no authentication.
+3. Refresh **Model Name** and select the exact model advertised by the running server. Keep **How requests are sent → To the server address above** and leave failover off.
+4. Set **Runs on this machine's GPU?** to match the loaded model: shared GPU means **Yes**; CPU-only or another machine means **No**.
+5. Click **Test Connection**, then **Save Configuration**. The checkpoint is a successful test and confirmed save. Continue with the [[original sample|First-Audiobook]], then inspect every sentence.
+
+This is a connection example verified against the application's controls, not a tested model/hardware recipe. The documentation update did not run an LLM or establish a memory minimum. If you have not chosen or loaded a model yet, use your server's model guidance; a model shown in the list is not proof it will annotate reliably. Docker needs an address reachable from inside the container, not this host-local example.
+
+Other routes and detailed troubleshooting are below. You do not need to configure all of them.
+
 ## Choose a route
 
 | Route | What you need | Where the text goes |
