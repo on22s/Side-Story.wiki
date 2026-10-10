@@ -1,3 +1,5 @@
+English · [[简体中文|Acknowledgements-zh-CN]]
+
 # Acknowledgements
 
 Alexandria Nya builds on work, ideas, bug reports, and testing shared by many people. Thank you to the original Alexandria community and to everyone helping improve the forks.
