@@ -1,3 +1,5 @@
+English · [[简体中文|Rendering-and-Export-zh-CN]]
+
 # Render, edit, and export audio
 
 Use **Editor** to turn reviewed text and voice assignments into audio. Use **Result** to download the finished MP3 or create other export formats.
