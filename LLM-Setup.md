@@ -1,3 +1,5 @@
+English · [[简体中文|LLM-Setup-zh-CN]]
+
 # LLM Setup
 
 The LLM turns source text into an annotated script and supports review and persona-related tasks. Qwen3-TTS makes the audio. They are separate systems: **local TTS does not mean your annotation is local**.
