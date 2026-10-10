@@ -1,3 +1,5 @@
+English · [[简体中文|Troubleshooting-zh-CN]]
+
 # Troubleshooting
 
 Start with the first failing step and its actual error. Save your work before changing dependencies or configuration, and try the fix on a short passage before rerunning a whole book. **Reset deletes active project data and settings; it is not a routine repair step.**
