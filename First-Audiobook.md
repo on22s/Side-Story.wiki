@@ -1,3 +1,5 @@
+English · [[简体中文|First-Audiobook-zh-CN]]
+
 # Make your first audiobook
 
 This walkthrough takes one book through the five numbered tabs: **Setup → Script → Voices → Editor → Result**. Start with a short text so you can check the voices and workflow before committing to a whole book.
