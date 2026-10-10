@@ -6,6 +6,20 @@ LLM 将原文转换为标注脚本，并支持审校和角色设定相关任务�
 
 返回[[首页|Home-zh-CN]] · 上一步：[[安装|Installation-zh-CN]] · 下一步：[[第一本有声书|First-Audiobook-zh-CN]]
 
+## 三句示例从这里开始
+
+如果已在 Alexandria 所在的同一台电脑上运行 LM Studio，并加载了能够遵循指令的模型，可按这一条连接路径操作：
+
+1. 在 **Setup** 选择 **LLM Location → Local**。
+2. 仅当服务器实际使用该地址时，将 **Base URL** 设为 `http://localhost:1234/v1`。仅当服务器无需身份验证时，才将 **API Key** 填为 `local`。
+3. 刷新 **Model Name**，选择服务器实际列出的准确模型。保持 **How requests are sent → To the server address above**，关闭故障切换。
+4. 按实际运行情况设置 **Runs on this machine's GPU?**：与 TTS 共用显卡选择 **Yes**，仅用 CPU 或位于其他机器则选择 **No**。
+5. 点击 **Test Connection**，再点击 **Save Configuration**。成功检查点是测试通过且保存得到确认。接着处理[[原创示例|First-Audiobook-zh-CN]]，逐句检查结果。
+
+这是依据应用控件核对的连接示例，不是经过测试的模型与硬件配方。本次文档更新没有运行 LLM，也未确定最低内存要求。尚未选择或加载模型时，请参考所用服务器的模型指南；模型出现在列表中不代表它一定能可靠标注。Docker 需要容器内可访问的地址，不能直接套用这里的宿主机本地地址。
+
+其他方式与详细说明在下方，无需同时配置所有路线。
+
 ## 选择使用方式
 
 | 方式 | 所需条件 | 文本发送到哪里 |
