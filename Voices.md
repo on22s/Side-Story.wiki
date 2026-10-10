@@ -1,3 +1,5 @@
+English · [[简体中文|Voices-zh-CN]]
+
 # Choose and manage voices
 
 The **Voices** tab assigns a sound to each speaker in the script. Start with a few representative lines in the Editor and listen before rendering the whole book.
