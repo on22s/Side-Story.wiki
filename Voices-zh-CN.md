@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Voices) · 简体中文 · [[日本語|Voices-ja-JP]]
+[English](https://github.com/on22s/Side-Story/wiki/Voices) · 简体中文 · [[日本語|Voices-ja-JP]]
 
 # 选择与管理声音
 
@@ -134,4 +134,4 @@ Ready 不代表通过试听，也不等同于 **Approve voice（批准声音）*
 
 ## 来源
 
-已对照发布的 main 提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核验：[声音界面与保存行为](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js)、[参考音频导入界面](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-scripts.js)、[参考音频校验](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_reference_import.py)，以及 [TTS 能力](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/tts.py)。
+已对照发布的 main 提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核验：[声音界面与保存行为](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js)、[参考音频导入界面](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-scripts.js)、[参考音频校验](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_reference_import.py)，以及 [TTS 能力](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/tts.py)。

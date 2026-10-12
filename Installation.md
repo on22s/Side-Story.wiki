@@ -16,7 +16,7 @@ Return to [[Home|Home]] · Next: [[LLM Setup|LLM-Setup]] and [[First Audiobook|F
 ## Pinokio: recommended
 
 1. Install [Pinokio](https://pinokio.computer/).
-2. Choose **Download** and paste `https://github.com/on22s/alexandria-audiobook-nya`.
+2. Choose **Download** and paste `https://github.com/on22s/Side-Story`.
 3. Open the downloaded app and click **Install**. Let the installer finish; do not start another installer against the same checkout while it is working.
 4. Click **Start**, then **Open Web UI** when the launcher shows it. Use the URL the launcher provides; Pinokio chooses an available port.
 5. Configure **Setup**, save it with **Save Configuration**, and make a short test using [[First Audiobook|First-Audiobook]].
@@ -49,8 +49,8 @@ The provided Compose file targets NVIDIA GPUs. It requires [Docker](https://docs
 From a terminal:
 
 ```bash
-git clone https://github.com/on22s/alexandria-audiobook-nya.git
-cd alexandria-audiobook-nya
+git clone https://github.com/on22s/Side-Story.git
+cd Side-Story
 docker compose up --build
 ```
 
@@ -85,10 +85,10 @@ Host/origin checks are useful protections, but they are not authentication or tr
 
 ## Other starting points
 
-- The repository includes a [Colab notebook](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/alexandria_colab.ipynb). Follow its own setup and persistence steps; GPU availability and session limits depend on Colab.
+- The repository includes a [Colab notebook](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/alexandria_colab.ipynb). Follow its own setup and persistence steps; GPU availability and session limits depend on Colab.
 - For an already installed local environment, running `python app.py` from `app/` uses port 4200 by default unless `ALEXANDRIA_PORT` is set. Use the app environment's interpreter, not an unrelated system Python.
 - Install [[Optional Voice Tools|Optional-Voice-Tools]] only when you need native Preparer/Voice Lab stages or the bundled **Start LLM** launchers.
 
 ## Sources
 
-Verified against shipped main at `8c7a33cb310ab9264594a09ca27e48271585094f`: [README](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md), [core installer](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/install.js), [PyTorch installer](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/torch.js), [device resolver](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py), [Dockerfile](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/Dockerfile), [Compose](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/docker-compose.yml), [app security configuration](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/app.py).
+Verified against shipped main at `8c7a33cb310ab9264594a09ca27e48271585094f`: [README](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md), [core installer](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/install.js), [PyTorch installer](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/torch.js), [device resolver](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py), [Dockerfile](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/Dockerfile), [Compose](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/docker-compose.yml), [app security configuration](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/app.py).

@@ -47,7 +47,7 @@
 
 ## レビューを選ぶ
 
-**Review Script (Optional)** は話者、地の文／会話境界、読み方をLLMで再確認します。本文保持の検査は働きますが人の確認も必要です。
+**Review Script (Optional)** は話者、地の文／会話境界、読み方をLLMで再確認します。本文保持の検査は働きますが人の確認も必要です。レビュー開始時にGPUメモリーが既に満杯なら、再試行せずすぐ停止してメッセージを表示します。メモリーを空けて（例：保持しているモデルをアンロード）から再開します。
 
 **Contextual Review (+/- N)** は前後の項目を渡します。**Context Window** は片側1～12項目、初期値4です。通常のReview Scriptには影響しません。
 
@@ -94,12 +94,16 @@ Saved Scriptsの **Audit** は保存済みスクリプトの阻害項目と要�
 
 ## 現行mainの追加設定
 
-**Step 2: text per request (characters)** と **Step 3: text per request (characters)** は独立した文字数目標です。0は既存の行数方式を保持します。正数は全文項目を分割せずまとめ、周辺文脈とプロンプトを目標文字数には含めません。モデルの文脈／回答枠に合わせて小さくなる場合があり、単一項目が目標を超える場合もあります。大きな値はモデルの文脈上限を増やしません。設定変更でチェックポイントが非互換になる場合があります。詳しくは[公開の設定説明（英語）](https://github.com/on22s/alexandria-audiobook-nya/blob/840d08cd20306f347950c6cd25deadf3bd69b654/docs/features/three-pass-request-sizing.md)を参照してください。
+**Step 2: text per request (characters)** と **Step 3: text per request (characters)** は独立した文字数目標です。0は既存の行数方式を保持します。正数は全文項目を分割せずまとめ、周辺文脈とプロンプトを目標文字数には含めません。モデルの文脈／回答枠に合わせて小さくなる場合があり、単一項目が目標を超える場合もあります。大きな値はモデルの文脈上限を増やしません。設定変更でチェックポイントが非互換になる場合があります。詳しくは[公開の設定説明（英語）](https://github.com/on22s/Side-Story/blob/840d08cd20306f347950c6cd25deadf3bd69b654/docs/features/three-pass-request-sizing.md)を参照してください。
 
-**Speaker-label suggestions** は同じ本文の保存済み暫定スクリプトとラベルを比較する任意の機能です。生成を止めて **Load review options → Preview evidence** でローカルの根拠を確認し、表示された送信先と要求量に同意してから **Start speaker-label review** を使います。モデル一致は正解を保証せず、スクリプトや別名を自動変更しません。各スナップショットには計40回のモデル試行上限があり、隠れた自動再試行はありません。**Apply alias…** は条件を満たす1組だけを確認後に共有キャラクター登録へ保存し、他の本の後続レビューにも影響し得ます。現在のスクリプト／音声をすぐ書き換えません。詳細・回復・制限は[公開ガイド（英語）](https://github.com/on22s/alexandria-audiobook-nya/blob/840d08cd20306f347950c6cd25deadf3bd69b654/docs/speaker-label-review.md)を参照してください。
+**Step 1: model output format** は *Full text*（既定）か *Compact labels*（試験的）です。後者は番号付きの文にラベルだけを返させ、使えない回答のチャンクは全文方式に戻ります。引用符で決まらないチャンクだけに影響します。**Step 3: extra text around each request** は読み方指示の要求に加える読み取り専用の前後文です（片側0〜1,000,000文字、既定0）。Step 3は同じ要求内の行を重複送信しなくなりました。4,000文字で品質向上は測定されなかったため、試験以外は0のままにします。20,000文字を超える値にはモデルのcontext長が必要です。
+
+Scriptタブの **Preserve source words** は原文の語を順番どおり注釈とレビューで保持し、語が変わったスクリプトの公開や変更されたチャンクの音声化を拒否します。数字や記号は後の音声準備で展開される場合があります。既定は無効です。[原文保持ポリシー（英語）](https://github.com/on22s/Side-Story/blob/main/docs/literal_source_policy.md)を参照してください。
+
+**Speaker-label suggestions** は同じ本文の保存済み暫定スクリプトとラベルを比較する任意の機能です。生成を止めて **Load review options → Preview evidence** でローカルの根拠を確認し、表示された送信先と要求量に同意してから **Start speaker-label review** を使います。モデル一致は正解を保証せず、スクリプトや別名を自動変更しません。各スナップショットには計40回のモデル試行上限があり、隠れた自動再試行はありません。**Apply alias…** は条件を満たす1組だけを確認後に共有キャラクター登録へ保存し、他の本の後続レビューにも影響し得ます。現在のスクリプト／音声をすぐ書き換えません。詳細・回復・制限は[公開ガイド（英語）](https://github.com/on22s/Side-Story/blob/840d08cd20306f347950c6cd25deadf3bd69b654/docs/speaker-label-review.md)を参照してください。
 
 次へ：[[声|Voices-ja-JP]] → [[音声生成と書き出し|Rendering-and-Export-ja-JP]]
 
 ## 参照元
 
-英語版の確認元（元の確認リビジョンを保持）： `8c7a33cb310ab9264594a09ca27e48271585094f`: [Script controls](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L1469-L1744), [generation and recovery UI](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [save and load behavior](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py), and [source comparison](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/merge_integrity.py).
+英語版の確認元（元の確認リビジョンを保持）： `8c7a33cb310ab9264594a09ca27e48271585094f`: [Script controls](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L1469-L1744), [generation and recovery UI](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [save and load behavior](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py), and [source comparison](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/merge_integrity.py).

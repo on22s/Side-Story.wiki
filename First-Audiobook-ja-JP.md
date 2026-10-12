@@ -2,7 +2,7 @@
 
 # 最初のオーディオブックを作る
 
-**最初の目標は、短い英語の地の文をRyanプリセットで読み、MP3を確認することです。** 本全体の前に[オリジナルの3文サンプル](https://github.com/on22s/alexandria-audiobook-nya/blob/840d08cd20306f347950c6cd25deadf3bd69b654/docs/samples/first-audiobook.txt)を使います。**Download raw file** で保存するか、次の英文をUTF-8の `first-audiobook.txt` にコピーしてください。
+**最初の目標は、短い英語の地の文をRyanプリセットで読み、MP3を確認することです。** 本全体の前に[オリジナルの3文サンプル](https://github.com/on22s/Side-Story/blob/840d08cd20306f347950c6cd25deadf3bd69b654/docs/samples/first-audiobook.txt)を使います。**Download raw file** で保存するか、次の英文をUTF-8の `first-audiobook.txt` にコピーしてください。
 
 > The rain stopped just before dawn. A small bird landed on the garden gate. By the time the kettle sang, the sky was bright.
 
@@ -14,7 +14,7 @@
 
 **確認：** 接続テストが成功し、設定保存が完了していること。
 
-![5段階の手順図。アプリのスクリーンショットではありません（英語）](https://raw.githubusercontent.com/on22s/alexandria-audiobook-nya/840d08cd20306f347950c6cd25deadf3bd69b654/docs/images/first-audiobook-en.svg)
+![5段階の手順図。アプリのスクリーンショットではありません（英語）](https://raw.githubusercontent.com/on22s/Side-Story/840d08cd20306f347950c6cd25deadf3bd69b654/docs/images/first-audiobook-en.svg)
 
 *図は手順と確認点を示しており、生成成功の証拠ではありません。各確認点はこのページに日本語で記載しています。*
 
@@ -65,4 +65,4 @@
 
 ## 参照元
 
-英語版の確認元（元の確認リビジョンを保持）： `8006baa05294139de4d64eb16683b6c77624cb9a`: [core walkthrough](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/README.md#quick-start), [current interface](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/static/index.html), [saved-script behavior](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/routers/scripts_library.py), and [audio assembly](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/project.py).
+英語版の確認元（元の確認リビジョンを保持）： `8006baa05294139de4d64eb16683b6c77624cb9a`: [core walkthrough](https://github.com/on22s/Side-Story/blob/8006baa05294139de4d64eb16683b6c77624cb9a/README.md#quick-start), [current interface](https://github.com/on22s/Side-Story/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/static/index.html), [saved-script behavior](https://github.com/on22s/Side-Story/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/routers/scripts_library.py), and [audio assembly](https://github.com/on22s/Side-Story/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/project.py).

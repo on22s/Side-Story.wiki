@@ -27,6 +27,13 @@ Click **Generate Annotated Script**. The current generation workflow separates t
 
 Written vocalizations remain part of the source text. Do not assume an emotional instruction will replace a laugh, gasp, or other word that belongs in the text.
 
+**Preserve source words** (a checkbox on this tab) keeps every source word, in order, through annotation and review. A script whose words changed is not published, and a changed chunk is not rendered. Speech preparation may still expand numbers and symbols later. It is off by default; see the [literal source policy](https://github.com/on22s/Side-Story/blob/main/docs/literal_source_policy.md).
+
+Two related settings are in **Setup → Prompt Settings (Advanced)**:
+
+- **Step 1: model output format**: *Full text* (default) or *Compact labels* (experimental). Compact labels sends numbered sentences and asks only for a label per sentence; a chunk whose compact answer is unusable falls back to full text. It only affects chunks the quote marks don't settle.
+- **Step 3: extra text around each request**: read-only surrounding text for delivery-note requests, in characters per side (0–1,000,000; default 0). Step 3 no longer repeats lines that are already in the same request. No quality gain was measured at 4,000 characters, so leave it at 0 unless you are testing; values above 20,000 need a known model context.
+
 Use **Generation Logs** to follow progress and errors. The log panel also provides downloads for single and batch generation and review logs. In manual transport, the app waits for each answer; use **Show the prompt**, copy the request, paste the answer into **Model reply**, and select **Submit reply**. An LLM answer still has to pass the app's validation.
 
 When generation ends, inspect the script in **Editor**, especially chapter boundaries, dialogue mixed with narration, unnamed speakers, unusual punctuation, and names that could refer to more than one person.
@@ -57,7 +64,7 @@ Do not remove source words merely to make a reply validate. If the provider is u
 
 ## Choose the right review
 
-**Review Script (Optional)** runs another LLM pass for speaker assignments, narration/dialogue boundaries, and delivery directions. Text-preservation checks remain active, but the result still needs human review.
+**Review Script (Optional)** runs another LLM pass for speaker assignments, narration/dialogue boundaries, and delivery directions. Text-preservation checks remain active, but the result still needs human review. If the GPU is already full when review starts, review stops at once with a message instead of retrying; free the memory (for example, unload the model holding it) and start again.
 
 **Contextual Review (+/- N)** gives the model neighboring entries to help with ambiguous passages. Its **Context Window** uses 1–12 entries on each side; the initial value is 4. This field does not change standard Review Script.
 
@@ -114,4 +121,4 @@ After generation or review, continue with [[Voices|Voices]], then [[Rendering an
 
 ## Sources
 
-Checked against shipped main commit `8c7a33cb310ab9264594a09ca27e48271585094f`: [Script controls](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L1469-L1744), [generation and recovery UI](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [save and load behavior](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py), and [source comparison](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/merge_integrity.py).
+Checked against shipped main commit `8c7a33cb310ab9264594a09ca27e48271585094f`: [Script controls](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L1469-L1744), [generation and recovery UI](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [save and load behavior](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py), and [source comparison](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/merge_integrity.py).

@@ -37,9 +37,9 @@
 
 ### メモリーとバッチ
 
-Setupの **Parallel Workers** はローカルの外側バッチ／外部の同時要求数、**Max Items/Batch** はローカル小バッチの上限です。0は推定値を使います。小さく始め、メモリー不足なら下げます。同じGPUのLLMにも余裕を残します。
+Setupの **Parallel Workers** はローカルの外側バッチ／外部の同時要求数、**Max Items/Batch** はローカル小バッチの上限です。0は推定値を使います。**Auto-configure** は12〜20 GBのGPUでParallel Workersを4にします（RX 9070 XTの実測で2より約23%速く、Whisper再現率は同等、試聴確認済み）。小さく始め、メモリー不足なら下げます。同じGPUのLLMにも余裕を残します。
 
-**Compile Codec** はウォームアップが増え、環境に依存します。**Batch Seed** はローカルのCustom/Clone/LoRAバッチ用で、すべての声や環境の完全再現を保証しません。速度は自分で計測します。
+**Compile Codec** は現在効果がありません（固定版のqwen-tts 0.1.1ではデコードがコンパイル対象外のため、速度は変わりません）。無効のままにします。**Batch Seed** はローカルのCustom/Clone/LoRAバッチ用で、すべての声や環境の完全再現を保証しません。速度は自分で計測します。
 
 ## 生成結果を確認する
 
@@ -112,4 +112,4 @@ Resultの **Export to Audacity** でZIPを取得します。`project.lof`、チ�
 
 ## 参照元
 
-英語版の確認元（元の確認リビジョンを保持）： `8c7a33cb310ab9264594a09ca27e48271585094f`: [Editor and Result controls](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L2627-L2870), [render and export UI](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [export and readiness routes](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/editor.py), [voice-drift references](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_drift.py), [speaker-analysis environment](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_reference.py#L56-L72), and [chunk edits, pauses, chapter detection, and audio assembly](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/project.py).
+英語版の確認元（元の確認リビジョンを保持）： `8c7a33cb310ab9264594a09ca27e48271585094f`: [Editor and Result controls](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L2627-L2870), [render and export UI](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [export and readiness routes](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/editor.py), [voice-drift references](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_drift.py), [speaker-analysis environment](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_reference.py#L56-L72), and [chunk edits, pauses, chapter detection, and audio assembly](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/project.py).

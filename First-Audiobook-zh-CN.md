@@ -2,7 +2,7 @@
 
 # 制作第一本有声书
 
-**第一个目标：三句英文旁白、一个 Ryan 预置声音、一份检查过的 MP3。** 先用[原创示例文本](https://github.com/on22s/alexandria-audiobook-nya/blob/7293adbc2c400f0e483a44de51668b1694bfca1b/docs/samples/first-audiobook.txt)走通流程，再处理整本书。打开文件后点击 **Download raw file**，或将下面的文字保存为 UTF-8 编码的 `first-audiobook.txt`。
+**第一个目标：三句英文旁白、一个 Ryan 预置声音、一份检查过的 MP3。** 先用[原创示例文本](https://github.com/on22s/Side-Story/blob/7293adbc2c400f0e483a44de51668b1694bfca1b/docs/samples/first-audiobook.txt)走通流程，再处理整本书。打开文件后点击 **Download raw file**，或将下面的文字保存为 UTF-8 编码的 `first-audiobook.txt`。
 
 > The rain stopped just before dawn. A small bird landed on the garden gate. By the time the kettle sang, the sky was bright.
 
@@ -10,11 +10,11 @@
 
 ## 1. Setup（设置）
 
-按[LLM 设置](https://github.com/on22s/alexandria-audiobook-nya/wiki/LLM-Setup-zh-CN)连接已运行的 LLM，点击 **Test Connection**，再点击 **Save Configuration**；测试本身不会保存设置。选择 **TTS Mode → Local Model (built in)**、**Device → Auto (best available)**、**TTS Language → English**。准确设置 **Runs on this machine's GPU?**，修改后再保存。
+按[LLM 设置](https://github.com/on22s/Side-Story/wiki/LLM-Setup-zh-CN)连接已运行的 LLM，点击 **Test Connection**，再点击 **Save Configuration**；测试本身不会保存设置。选择 **TTS Mode → Local Model (built in)**、**Device → Auto (best available)**、**TTS Language → English**。准确设置 **Runs on this machine's GPU?**，修改后再保存。
 
 **成功检查点：**连接测试通过，并收到配置保存确认。
 
-![五步流程示意图（不是应用截图）](https://raw.githubusercontent.com/on22s/alexandria-audiobook-nya/7293adbc2c400f0e483a44de51668b1694bfca1b/docs/images/first-audiobook-zh-CN.svg)
+![五步流程示意图（不是应用截图）](https://raw.githubusercontent.com/on22s/Side-Story/7293adbc2c400f0e483a44de51668b1694bfca1b/docs/images/first-audiobook-zh-CN.svg)
 
 *流程图仅标明操作顺序和检查点，不代表实际生成结果。*
 
@@ -43,17 +43,17 @@
 **成功检查点：**下载文件可以打开，三句话完整且顺序正确。合并可能跳过缺失或损坏的片段后仍生成文件，请查看日志。
 
 
-**某一步失败时，先停在该步排查。** 连接问题见 [LLM 设置](https://github.com/on22s/alexandria-audiobook-nya/wiki/LLM-Setup-zh-CN)；首次 TTS 下载或报错请查看 Pinokio 的 **Terminal** 和[常见问题](https://github.com/on22s/alexandria-audiobook-nya/wiki/Troubleshooting-zh-CN)。缺少权重时，首次生成会下载，耗时可能比后续生成更长。
+**某一步失败时，先停在该步排查。** 连接问题见 [LLM 设置](https://github.com/on22s/Side-Story/wiki/LLM-Setup-zh-CN)；首次 TTS 下载或报错请查看 Pinokio 的 **Terminal** 和[常见问题](https://github.com/on22s/Side-Story/wiki/Troubleshooting-zh-CN)。缺少权重时，首次生成会下载，耗时可能比后续生成更长。
 
-远程 LLM 会收到标注文本，外部 TTS 会收到合成输入。只处理有权使用的书籍与声音。**Save Current 不是完整备份**：不保留仅在 Editor 中修改的片段、音频或导出文件。切换书籍前请[备份当前工作](https://github.com/on22s/alexandria-audiobook-nya/wiki/Updates-and-Backups-zh-CN)。
+远程 LLM 会收到标注文本，外部 TTS 会收到合成输入。只处理有权使用的书籍与声音。**Save Current 不是完整备份**：不保留仅在 Editor 中修改的片段、音频或导出文件。切换书籍前请[备份当前工作](https://github.com/on22s/Side-Story/wiki/Updates-and-Backups-zh-CN)。
 
 ### 完成第一份 MP3 之后
 
-- [手动 LLM 模式及其他服务](https://github.com/on22s/alexandria-audiobook-nya/wiki/LLM-Setup-zh-CN)
-- [更多声音、别名、角色描述、克隆及 LoRA](https://github.com/on22s/alexandria-audiobook-nya/wiki/Voices-zh-CN)
-- [审校、检查点与长书](https://github.com/on22s/alexandria-audiobook-nya/wiki/Scripts-and-Review-zh-CN)
-- [M4B、章节与 Audacity 导出](https://github.com/on22s/alexandria-audiobook-nya/wiki/Rendering-and-Export-zh-CN)
-- [Designer、Dataset、Training、Preparer、Voice Lab 与 Reports](https://github.com/on22s/alexandria-audiobook-nya/wiki/Optional-Voice-Tools-zh-CN)
+- [手动 LLM 模式及其他服务](https://github.com/on22s/Side-Story/wiki/LLM-Setup-zh-CN)
+- [更多声音、别名、角色描述、克隆及 LoRA](https://github.com/on22s/Side-Story/wiki/Voices-zh-CN)
+- [审校、检查点与长书](https://github.com/on22s/Side-Story/wiki/Scripts-and-Review-zh-CN)
+- [M4B、章节与 Audacity 导出](https://github.com/on22s/Side-Story/wiki/Rendering-and-Export-zh-CN)
+- [Designer、Dataset、Training、Preparer、Voice Lab 与 Reports](https://github.com/on22s/Side-Story/wiki/Optional-Voice-Tools-zh-CN)
 
 ## 安全停止并在之后继续
 
@@ -66,4 +66,4 @@
 
 ## 参考来源
 
-已对照项目主分支（`main`）提交 `8006baa05294139de4d64eb16683b6c77624cb9a` 检查：[核心操作教程](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/README.md#quick-start)、[当前界面](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/static/index.html)、[已保存脚本的行为](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/routers/scripts_library.py)，以及[音频组装](https://github.com/on22s/alexandria-audiobook-nya/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/project.py)。
+已对照项目主分支（`main`）提交 `8006baa05294139de4d64eb16683b6c77624cb9a` 检查：[核心操作教程](https://github.com/on22s/Side-Story/blob/8006baa05294139de4d64eb16683b6c77624cb9a/README.md#quick-start)、[当前界面](https://github.com/on22s/Side-Story/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/static/index.html)、[已保存脚本的行为](https://github.com/on22s/Side-Story/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/routers/scripts_library.py)，以及[音频组装](https://github.com/on22s/Side-Story/blob/8006baa05294139de4d64eb16683b6c77624cb9a/app/project.py)。

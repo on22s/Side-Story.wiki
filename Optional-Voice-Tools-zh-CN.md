@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Optional-Voice-Tools) · 简体中文 · [[日本語|Optional-Voice-Tools-ja-JP]]
+[English](https://github.com/on22s/Side-Story/wiki/Optional-Voice-Tools) · 简体中文 · [[日本語|Optional-Voice-Tools-ja-JP]]
 
 # 可选声音工具
 
@@ -137,4 +137,4 @@ preparer_env/bin/python alexandria_compare.py --help
 
 ## 来源
 
-已对照发布的 main 提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核验：[可选安装程序](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/install-voice-tools.js)、[高级功能界面](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html)、[Preparer 路由](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/preparer.py)、[Preparer 命令行](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/alexandria_preparer_rocm_compatible.py)、[Voice Lab 路由](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/voicelab.py)、[Training 路由](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/lora.py)、[环境诊断工具](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/env_doctor.py)。
+已对照发布的 main 提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核验：[可选安装程序](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/install-voice-tools.js)、[高级功能界面](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html)、[Preparer 路由](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/preparer.py)、[Preparer 命令行](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/alexandria_preparer_rocm_compatible.py)、[Voice Lab 路由](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/voicelab.py)、[Training 路由](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/lora.py)、[环境诊断工具](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/env_doctor.py)。

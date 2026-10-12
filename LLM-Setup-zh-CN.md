@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/LLM-Setup) · 简体中文 · [[日本語|LLM-Setup-ja-JP]]
+[English](https://github.com/on22s/Side-Story/wiki/LLM-Setup) · 简体中文 · [[日本語|LLM-Setup-ja-JP]]
 
 # LLM 设置
 
@@ -110,4 +110,4 @@ Pinokio 包含 **Start LLM: Gemma 4 (Voice Tools)（启动 LLM：Gemma 4，声�
 
 ## 参考来源
 
-已对照项目主分支（`main`）提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核实：[Setup 和手动模式界面](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html)、[界面中的保存/测试行为](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js)、[连接探测](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/system.py)、[服务提供方选项和密钥解析](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/llm_provider.py)、[手动请求和书籍预检](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/script.py)、[随项目提供的 LLM 启动器](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/start_llm.js)。
+已对照项目主分支（`main`）提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核实：[Setup 和手动模式界面](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html)、[界面中的保存/测试行为](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js)、[连接探测](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/system.py)、[服务提供方选项和密钥解析](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/llm_provider.py)、[手动请求和书籍预检](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/script.py)、[随项目提供的 LLM 启动器](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/start_llm.js)。

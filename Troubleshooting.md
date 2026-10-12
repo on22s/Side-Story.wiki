@@ -73,7 +73,7 @@ Process **Pause/Resume** is unavailable on Windows. For script generation, **Can
 
 ## A first render seems stuck
 
-First use may download a TTS model, load its weights, or warm up kernels. Watch the terminal and network/disk activity before assuming the process has hung. **Compile Codec** can add a separate warmup.
+First use may download a TTS model, load its weights, or warm up kernels. Watch the terminal and network/disk activity before assuming the process has hung. **Compile Codec** currently has no effect, so it is not the cause of a slow first run.
 
 If the log reports a download failure, check network access, available disk space, and Hugging Face availability. Model weights are separate from the app's Git checkout. Use an authorized `HF_TOKEN` if model access or rate limits require it; do not post the token in logs or issues.
 
@@ -95,8 +95,9 @@ See the source-based hardware caveats in [[Installation|Installation]]. Do not a
 1. Lower **Parallel Workers** and **Max Items/Batch** in Setup.
 2. Close other GPU-heavy jobs and check whether an LLM shares the same card.
 3. Set **Runs on this machine's GPU?** accurately so the app can coordinate LLM and audio jobs. An incorrect “No” can allow competing work.
-4. Test with **Compile Codec** off if compilation/warmup is the failing part. Enable it only when your stack supports it and compare after warmup.
-5. Retry a small set of pending chunks before a full book.
+4. Leave **Compile Codec** off; it currently has no effect on speed. Run **Auto-configure** to pick a batch size for your card.
+5. If **Review Script** stops at once saying the GPU is already full, free the memory (for example, unload the model holding it) and start review again.
+6. Retry a small set of pending chunks before a full book.
 
 **Render Pending** automatically uses local batches where supported. Voice Design and Character Ensemble paths run sequentially, so increasing workers is not a universal speed fix. CPU can be a fallback, but it may be unsuitable for long jobs. See [[Rendering and Export|Rendering-and-Export]].
 
@@ -155,4 +156,4 @@ Do not attach your full configuration, copyrighted/private book, or another pers
 
 ## Sources
 
-Verified against shipped main at `8c7a33cb310ab9264594a09ca27e48271585094f`: [README troubleshooting](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md#troubleshooting), [launcher startup](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/start.js), [UI controls](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html), [device resolution](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py), [LLM connection test](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/system.py), [manual requests and book preflight](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/script.py), [environment diagnostics](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/env_doctor.py).
+Verified against shipped main at `8c7a33cb310ab9264594a09ca27e48271585094f`: [README troubleshooting](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md#troubleshooting), [launcher startup](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/start.js), [UI controls](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html), [device resolution](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py), [LLM connection test](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/system.py), [manual requests and book preflight](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/script.py), [environment diagnostics](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/env_doctor.py).

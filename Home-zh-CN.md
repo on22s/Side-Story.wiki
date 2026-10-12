@@ -1,12 +1,14 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Home) · 简体中文 · [[日本語|Home-ja-JP]]
+[English](https://github.com/on22s/Side-Story/wiki/Home) · 简体中文 · [[日本語|Home-ja-JP]]
 
-# Alexandria Audiobook Nya
+# Side Story
+
+*原名：Alexandria Audiobook Nya*
 
 将一本书制作成多角色有声书，然后直接在浏览器中收听、编辑和导出。
 
 **第一次使用？[[安装应用|Installation-zh-CN]] → [[制作你的第一本有声书|First-Audiobook-zh-CN]]。**
 
-Nya 的核心流程分为五个选项卡：**Setup（设置）→ Script（脚本）→ Voices（声音）→ Editor（编辑器）→ Result（结果）**。先用一小段文字和预设声音试一试。需要时，再使用声音设计、声音克隆、LoRA 训练和数据集工具。
+Side Story 的核心流程分为五个选项卡：**Setup（设置）→ Script（脚本）→ Voices（声音）→ Editor（编辑器）→ Result（结果）**。先用一小段文字和预设声音试一试。需要时，再使用声音设计、声音克隆、LoRA 训练和数据集工具。
 
 ## 开始使用与配置
 
@@ -25,7 +27,7 @@ Nya 的核心流程分为五个选项卡：**Setup（设置）→ Script（脚�
 - [[可选声音工具|Optional-Voice-Tools-zh-CN]]：Designer（设计器）、Dataset（数据集）、Training（训练）、Preparer（预处理器）、Voice Lab（声音实验室），以及各工具的依赖范围。
 - [[更新与备份|Updates-and-Backups-zh-CN]]：更新或重置前需要保存的内容，包括“保存脚本”不会包含的工作成果。
 - [[故障排查|Troubleshooting-zh-CN]]：连接失败、内存压力、模型下载、损坏的音频，以及如何提供有用的错误报告。
-- [[致谢|Acknowledgements-zh-CN]]：为 Nya 作出贡献的人员和项目。
+- [[致谢|Acknowledgements-zh-CN]]：为 Side Story 作出贡献的人员和项目。
 
 ## 两项独立的工作：标注与语音合成
 
@@ -43,6 +45,6 @@ Nya 的核心流程分为五个选项卡：**Setup（设置）→ Script（脚�
 
 ## 关于本指南
 
-本 Wiki 介绍 `main` 分支上的 Nya 应用，已于 2026 年 10 月 10 日对照 [commit 8c7a33c](https://github.com/on22s/alexandria-audiobook-nya/tree/8c7a33cb310ab9264594a09ca27e48271585094f) 核实。指南内容已与源代码和界面定义核对；此次文档更新没有实际测试安装、GPU 渲染或各平台性能。较新的应用版本可能会更改界面标签或行为。
+本 Wiki 介绍 `main` 分支上的 Side Story 应用，已于 2026 年 10 月 10 日对照 [commit 8c7a33c](https://github.com/on22s/Side-Story/tree/8c7a33cb310ab9264594a09ca27e48271585094f) 核实。指南内容已与源代码和界面定义核对；此次文档更新没有实际测试安装、GPU 渲染或各平台性能。较新的应用版本可能会更改界面标签或行为。
 
-[应用仓库](https://github.com/on22s/alexandria-audiobook-nya) · [README](https://github.com/on22s/alexandria-audiobook-nya/blob/main/README.md) · [报告问题](https://github.com/on22s/alexandria-audiobook-nya/issues) · [MIT 许可证](https://github.com/on22s/alexandria-audiobook-nya/blob/main/LICENSE)
+[应用仓库](https://github.com/on22s/Side-Story) · [README](https://github.com/on22s/Side-Story/blob/main/README.md) · [报告问题](https://github.com/on22s/Side-Story/issues) · [MIT 许可证](https://github.com/on22s/Side-Story/blob/main/LICENSE)

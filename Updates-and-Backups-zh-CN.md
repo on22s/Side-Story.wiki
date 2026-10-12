@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Updates-and-Backups) · 简体中文 · [[日本語|Updates-and-Backups-ja-JP]]
+[English](https://github.com/on22s/Side-Story/wiki/Updates-and-Backups) · 简体中文 · [[日本語|Updates-and-Backups-ja-JP]]
 
 # 更新与备份
 
@@ -111,4 +111,4 @@ voicelines/
 
 ## 来源
 
-依据已发布的 main 分支版本 `8c7a33cb310ab9264594a09ca27e48271585094f` 核对：[更新](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/update.js)、[重置](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/reset.js)、[运行时路径](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/core.py)、[路径覆盖](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/utils.py)、[已保存脚本的配套文件](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py)、[检查点存储](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/generation_checkpoint_shards.py)、[Docker 持久化](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/docker-compose.yml)。
+依据已发布的 main 分支版本 `8c7a33cb310ab9264594a09ca27e48271585094f` 核对：[更新](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/update.js)、[重置](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/reset.js)、[运行时路径](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/core.py)、[路径覆盖](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/utils.py)、[已保存脚本的配套文件](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py)、[检查点存储](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/generation_checkpoint_shards.py)、[Docker 持久化](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/docker-compose.yml)。

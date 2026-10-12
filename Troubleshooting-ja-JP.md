@@ -65,7 +65,7 @@ Windowsは **Pause/Resume** に非対応です。スクリプト生成はCancel�
 
 ## 初回音声生成が止まって見える
 
-モデル取得・読み込み・kernelウォームアップの可能性があります。ターミナル、通信、ディスクを確認します。**Compile Codec** はさらに準備時間がかかります。
+モデル取得・読み込み・kernelウォームアップの可能性があります。ターミナル、通信、ディスクを確認します。**Compile Codec** は現在効果がないため、初回の遅さの原因ではありません。
 
 取得エラーは通信、容量、Hugging Faceの状態を確認します。重みはGitとは別です。アクセス／レート制限で必要なら正当な `HF_TOKEN` を使い、公開しません。ミラーは取得ファイルや認証情報の信頼先を変えます。未知のミラーや信頼できない送信先にトークンを渡さず、破損と分からないキャッシュを削除しません。
 
@@ -85,8 +85,9 @@ Windowsは **Pause/Resume** に非対応です。スクリプト生成はCancel�
 1. Setupの **Parallel Workers** と **Max Items/Batch** を下げます。
 2. 他のGPU処理とLLM共有を確認。
 3. **Runs on this machine's GPU?** を正しく設定。誤ったNoは競合を許す場合があります。
-4. コンパイルが失敗ならCompile Codecを無効にして試し、対応環境だけで準備後の速度を比較。
-5. 少数のpending行で再試行。
+4. Compile Codecは現在速度に効果がないため無効のままにします。Auto-configureでGPUに合うバッチ数を選びます。
+5. **Review Script** が「GPUメモリーが既に満杯」としてすぐ停止したら、メモリーを空けて（例：保持しているモデルをアンロード）から再開します。
+6. 少数のpending行で再試行。
 
 Render Pendingは対応するローカルバッチを自動選択します。Voice Design／ensembleは逐次なのでworkerを増やしても万能ではありません。CPUは遅く、長い処理には不向きな場合があります。[[音声生成|Rendering-and-Export-ja-JP]]を参照してください。
 
@@ -131,4 +132,4 @@ UTF-8と対象版を確認し、原本を保持します。既知の問題はメ
 
 ## 参照元
 
-英語版の確認元（元の確認リビジョンを保持）： `8c7a33cb310ab9264594a09ca27e48271585094f`: [README troubleshooting](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md#troubleshooting), [launcher startup](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/start.js), [UI controls](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html), [device resolution](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py), [LLM connection test](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/system.py), [manual requests and book preflight](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/script.py), [environment diagnostics](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/env_doctor.py).
+英語版の確認元（元の確認リビジョンを保持）： `8c7a33cb310ab9264594a09ca27e48271585094f`: [README troubleshooting](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md#troubleshooting), [launcher startup](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/start.js), [UI controls](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html), [device resolution](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py), [LLM connection test](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/system.py), [manual requests and book preflight](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/script.py), [environment diagnostics](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/env_doctor.py).

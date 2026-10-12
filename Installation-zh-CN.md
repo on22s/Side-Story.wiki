@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Installation) · 简体中文 · [[日本語|Installation-ja-JP]]
+[English](https://github.com/on22s/Side-Story/wiki/Installation) · 简体中文 · [[日本語|Installation-ja-JP]]
 
 # 安装
 
@@ -16,7 +16,7 @@
 ## Pinokio：推荐方式
 
 1. 安装 [Pinokio](https://pinokio.computer/)。
-2. 选择 **Download（下载）**，粘贴 `https://github.com/on22s/alexandria-audiobook-nya`。
+2. 选择 **Download（下载）**，粘贴 `https://github.com/on22s/Side-Story`。
 3. 打开下载的应用，点击 **Install（安装）**。等待安装程序完成；安装期间，不要对同一份检出的仓库再次运行另一个安装程序。
 4. 点击 **Start（启动）**，然后在启动器显示 **Open Web UI（打开网页界面）** 时点击它。使用启动器提供的 URL；Pinokio 会选择一个可用端口。
 5. 配置 **Setup（设置）**，点击 **Save Configuration（保存配置）**，并按照[[第一本有声书|First-Audiobook-zh-CN]]完成一次简短测试。
@@ -49,8 +49,8 @@
 在终端中运行：
 
 ```bash
-git clone https://github.com/on22s/alexandria-audiobook-nya.git
-cd alexandria-audiobook-nya
+git clone https://github.com/on22s/Side-Story.git
+cd Side-Story
 docker compose up --build
 ```
 
@@ -85,10 +85,10 @@ docker compose up --build
 
 ## 其他开始方式
 
-- 仓库包含一个 [Colab 笔记本](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/alexandria_colab.ipynb)。请遵循它自己的设置和持久保存步骤；GPU 可用性和会话限制取决于 Colab。
+- 仓库包含一个 [Colab 笔记本](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/alexandria_colab.ipynb)。请遵循它自己的设置和持久保存步骤；GPU 可用性和会话限制取决于 Colab。
 - 对于已经安装好的本地环境，在 `app/` 中运行 `python app.py`，默认使用端口 4200，除非设置了 `ALEXANDRIA_PORT`。请使用应用环境的解释器，而不是无关的系统 Python。
 - 仅在需要原生 Preparer（预处理器）/Voice Lab（声音实验室）处理阶段，或随项目提供的 **Start LLM（启动 LLM）** 启动器时，才安装[[可选声音工具|Optional-Voice-Tools-zh-CN]]。
 
 ## 参考来源
 
-已对照项目主分支（`main`）提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核实：[README](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md)、[核心安装程序](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/install.js)、[PyTorch 安装程序](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/torch.js)、[设备解析逻辑](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py)、[Dockerfile](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/Dockerfile)、[Compose](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/docker-compose.yml)、[应用安全配置](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/app.py)。
+已对照项目主分支（`main`）提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核实：[README](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md)、[核心安装程序](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/install.js)、[PyTorch 安装程序](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/torch.js)、[设备解析逻辑](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py)、[Dockerfile](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/Dockerfile)、[Compose](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/docker-compose.yml)、[应用安全配置](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/app.py)。

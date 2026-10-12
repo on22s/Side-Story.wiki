@@ -1,12 +1,14 @@
 English · [[简体中文|Home-zh-CN]] · [[日本語|Home-ja-JP]]
 
-# Alexandria Audiobook Nya
+# Side Story
+
+*Formerly Alexandria Audiobook Nya.*
 
 Turn a book into a multi-voice audiobook, then listen, edit, and export it in your browser.
 
 **New here? [[Install the app|Installation]] → [[Make your first audiobook|First-Audiobook]].**
 
-Nya's core workflow has five tabs: **Setup → Script → Voices → Editor → Result**. Start with a short passage and a preset voice. You can add voice design, cloning, LoRA training, and dataset tools when you need them.
+Side Story's core workflow has five tabs: **Setup → Script → Voices → Editor → Result**. Start with a short passage and a preset voice. You can add voice design, cloning, LoRA training, and dataset tools when you need them.
 
 ## Start and configure
 
@@ -25,7 +27,7 @@ Nya's core workflow has five tabs: **Setup → Script → Voices → Editor → 
 - [[Optional Voice Tools|Optional-Voice-Tools]]: Designer, Dataset, Training, Preparer, Voice Lab, and their dependency boundaries.
 - [[Updates and backups|Updates-and-Backups]]: what to save before updating or resetting, including work that a saved script does not contain.
 - [[Troubleshooting]]: connection failures, memory pressure, model downloads, broken audio, and useful bug reports.
-- [[Acknowledgements]]: people and projects behind Nya.
+- [[Acknowledgements]]: people and projects behind Side Story.
 
 ## Two separate jobs: annotation and speech
 
@@ -43,6 +45,6 @@ The **TTS engine** turns that script into audio. Local Qwen3-TTS is included wit
 
 ## About this guide
 
-This wiki documents the Nya application on `main`, verified against [commit 8c7a33c](https://github.com/on22s/alexandria-audiobook-nya/tree/8c7a33cb310ab9264594a09ca27e48271585094f) on 10 October 2026. Guidance was checked against source and UI definitions; installation, GPU rendering, and platform performance were not tested for this documentation update. Newer app versions may change labels or behavior.
+This wiki documents the Side Story application on `main`, verified against [commit 8c7a33c](https://github.com/on22s/Side-Story/tree/8c7a33cb310ab9264594a09ca27e48271585094f) on 10 October 2026. Guidance was checked against source and UI definitions; installation, GPU rendering, and platform performance were not tested for this documentation update. Newer app versions may change labels or behavior.
 
-[App repository](https://github.com/on22s/alexandria-audiobook-nya) · [README](https://github.com/on22s/alexandria-audiobook-nya/blob/main/README.md) · [Report an issue](https://github.com/on22s/alexandria-audiobook-nya/issues) · [MIT license](https://github.com/on22s/alexandria-audiobook-nya/blob/main/LICENSE)
+[App repository](https://github.com/on22s/Side-Story) · [README](https://github.com/on22s/Side-Story/blob/main/README.md) · [Report an issue](https://github.com/on22s/Side-Story/issues) · [MIT license](https://github.com/on22s/Side-Story/blob/main/LICENSE)

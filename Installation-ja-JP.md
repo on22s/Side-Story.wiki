@@ -16,7 +16,7 @@
 ## Pinokio（推奨）
 
 1. [Pinokio](https://pinokio.computer/)をインストールします。
-2. **Download** に `https://github.com/on22s/alexandria-audiobook-nya` を貼り付けます。
+2. **Download** に `https://github.com/on22s/Side-Story` を貼り付けます。
 3. ダウンロードしたアプリで **Install** を選び、完了を待ちます。同じチェックアウトで別のインストーラーを同時実行しないでください。
 4. **Start**、表示された **Open Web UI** の順に選びます。Pinokioが空きポートを選ぶため、表示されたURLを使います。
 5. **Setup** を設定し、**Save Configuration** で保存してから[[短いサンプル|First-Audiobook-ja-JP]]を試します。
@@ -45,8 +45,8 @@
 [Docker](https://docs.docker.com/get-docker/)と[NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html)が必要です。付属ComposeはAMD向けの手順ではありません。
 
 ```bash
-git clone https://github.com/on22s/alexandria-audiobook-nya.git
-cd alexandria-audiobook-nya
+git clone https://github.com/on22s/Side-Story.git
+cd Side-Story
 docker compose up --build
 ```
 
@@ -73,10 +73,10 @@ Composeを変更してもこれらを維持してください。`docker run` を
 
 ## その他の方法
 
-- [Colabノートブック](https://github.com/on22s/alexandria-audiobook-nya/blob/840d08cd20306f347950c6cd25deadf3bd69b654/alexandria_colab.ipynb)の手順に従ってください。GPUの利用可否とセッション制限はColab側に依存します。
+- [Colabノートブック](https://github.com/on22s/Side-Story/blob/840d08cd20306f347950c6cd25deadf3bd69b654/alexandria_colab.ipynb)の手順に従ってください。GPUの利用可否とセッション制限はColab側に依存します。
 - 導入済み環境では `app/` からアプリ用Pythonで `python app.py` を実行できます。既定ポートは4200、変更には `ALEXANDRIA_PORT` を使います。
 - [[追加ツール|Optional-Voice-Tools-ja-JP]]はネイティブPreparer/Voice Labや付属 **Start LLM** に必要な場合だけ導入します。
 
 ## 参照元
 
-英語版の確認元（元の確認リビジョンを保持）： `8c7a33cb310ab9264594a09ca27e48271585094f`: [README](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md), [core installer](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/install.js), [PyTorch installer](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/torch.js), [device resolver](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py), [Dockerfile](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/Dockerfile), [Compose](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/docker-compose.yml), [app security configuration](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/app.py).
+英語版の確認元（元の確認リビジョンを保持）： `8c7a33cb310ab9264594a09ca27e48271585094f`: [README](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md), [core installer](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/install.js), [PyTorch installer](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/torch.js), [device resolver](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py), [Dockerfile](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/Dockerfile), [Compose](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/docker-compose.yml), [app security configuration](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/app.py).

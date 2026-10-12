@@ -1,6 +1,8 @@
 [[English|Home]] · [[简体中文|Home-zh-CN]] · 日本語
 
-# Alexandria Audiobook Nya
+# Side Story
+
+*旧名：Alexandria Audiobook Nya*
 
 本を複数の声で読めるオーディオブックにし、ブラウザーで試聴・編集・書き出しできます。
 
@@ -43,6 +45,6 @@
 
 ## このガイドについて
 
-公開されている英語・中国語wikiのコミット `2531344c435f6e78b29bd9279915ae0f15bd8da4` と、Nyaの `main` [840d08c](https://github.com/on22s/alexandria-audiobook-nya/tree/840d08cd20306f347950c6cd25deadf3bd69b654)（2026年10月10日取得）を参照した日本語版です。英語版の各ページにある旧版の確認元リンクも保持しています。ソースとUIを参照しましたが、この翻訳作業でインストール、GPU処理、音声生成の実行検証は行っていません。新しい版ではラベルや動作が変わる場合があります。Nyaは実用アプリであり、謝辞に記載されたAA2の研究がすべて実行環境に含まれるわけではありません。
+公開されている英語・中国語wikiのコミット `2531344c435f6e78b29bd9279915ae0f15bd8da4` と、Nyaの `main` [840d08c](https://github.com/on22s/Side-Story/tree/840d08cd20306f347950c6cd25deadf3bd69b654)（2026年10月10日取得）を参照した日本語版です。英語版の各ページにある旧版の確認元リンクも保持しています。ソースとUIを参照しましたが、この翻訳作業でインストール、GPU処理、音声生成の実行検証は行っていません。新しい版ではラベルや動作が変わる場合があります。Nyaは実用アプリであり、謝辞に記載されたAA2の研究がすべて実行環境に含まれるわけではありません。
 
-[リポジトリ](https://github.com/on22s/alexandria-audiobook-nya) · [日本語README](https://github.com/on22s/alexandria-audiobook-nya/blob/main/README_JA.md) · [マージ済みPR #17](https://github.com/on22s/alexandria-audiobook-nya/pull/17) · [不具合報告](https://github.com/on22s/alexandria-audiobook-nya/issues) · [MITライセンス](https://github.com/on22s/alexandria-audiobook-nya/blob/main/LICENSE)
+[リポジトリ](https://github.com/on22s/Side-Story) · [日本語README](https://github.com/on22s/Side-Story/blob/main/README_JA.md) · [マージ済みPR #17](https://github.com/on22s/Side-Story/pull/17) · [不具合報告](https://github.com/on22s/Side-Story/issues) · [MITライセンス](https://github.com/on22s/Side-Story/blob/main/LICENSE)

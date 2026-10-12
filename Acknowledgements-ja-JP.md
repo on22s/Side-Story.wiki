@@ -2,7 +2,7 @@
 
 # 謝辞
 
-Alexandria Nyaは多くの人の成果、アイデア、不具合報告、試験に支えられています。元のAlexandriaコミュニティと各フォークの改善に協力した皆さんに感謝します。
+Side Storyは多くの人の成果、アイデア、不具合報告、試験に支えられています。元のAlexandriaコミュニティと各フォークの改善に協力した皆さんに感謝します。
 
 ### アプリ、貢献、試験
 
@@ -39,7 +39,7 @@ Alexandria Nyaは多くの人の成果、アイデア、不具合報告、試験
 - MP3ビットレートの知見と、キャンセル可能な結合、出力進捗、モデル選択、タブ記憶のアイデア。AA2で独立に実装されNyaへ継承されました。 [Darkkingwill](https://github.com/Darkkingwill/alexandria-audiobook) · [bitrate](https://github.com/on22s/alexandria-audiobook2/pull/533) · [interface improvements](https://github.com/on22s/alexandria-audiobook2/pull/534)
 - TTS生成トークン上限の設定というアイデア。対応するメモリー推定とともに実装されました。 [shangyuok](https://github.com/shangyuok/alexandria-audiobook-gg) · [implementation](https://github.com/on22s/alexandria-audiobook2/pull/60)
 - 本をまたぐ配役記憶と生成音声の一貫性確認のアイデア。Alexandriaで独立に実装されました。 [dudarenok-maker / Castwright](https://github.com/dudarenok-maker/Castwright) · [series memory](https://github.com/on22s/alexandria-audiobook2/pull/524) · [voice checks](https://github.com/on22s/alexandria-audiobook2/pull/525)
-- 引用の話者割り当て研究。michelプロンプト群としてAlexandria独自のプロンプトと周辺文脈処理へ適応しました。 [Gaspard Michel, Elena V. Epure, Romain Hennequin, and Christophe Cerisara](https://aclanthology.org/2025.naacl-short.62/) · [implementation](https://github.com/on22s/alexandria-audiobook-nya/blob/main/app/attribution_prompt_variants.py)
+- 引用の話者割り当て研究。michelプロンプト群としてAlexandria独自のプロンプトと周辺文脈処理へ適応しました。 [Gaspard Michel, Elena V. Epure, Romain Hennequin, and Christophe Cerisara](https://aclanthology.org/2025.naacl-short.62/) · [implementation](https://github.com/on22s/Side-Story/blob/main/app/attribution_prompt_variants.py)
 
 <details>
 <summary>研究上の影響と共有資料</summary>
@@ -55,9 +55,9 @@ NyaはAA2の研究からも知見を得ています。以下は実験や評価�
 - AA2の構文フレーム実験で検討した引用話者の分類。Frank RudziczらBookNLP-OG共著者によるエンドツーエンドの話者割り当て比較にも感謝します。 [David K. Elson and Kathleen R. McKeown](https://www.cs.columbia.edu/~delson/pubs/AAAI10-ElsonMcKeown.pdf) · [Frank Rudzicz and the BookNLP-OG coauthors](https://arxiv.org/abs/2307.03734)
 - AA2で調べた音声モデル設計のアイデア。CosyVoiceはNyaの実行時依存関係ではありません。 [CosyVoice team](https://github.com/QwenAudio/CosyVoice)
 - LibriVoxの読み手、Project Gutenbergと青空文庫のボランティア、LJSpeech、Hi-Fi TTS、AISHELL-3、Kokoro Speech Dataset制作者による、研究比較の人の朗読と原文。 [LibriVox](https://librivox.org/) · [Project Gutenberg](https://www.gutenberg.org/) · [Aozora Bunko](https://www.aozora.gr.jp/) · [LJSpeech](https://keithito.com/LJ-Speech-Dataset/) · [Hi-Fi TTS](https://www.openslr.org/109/) · [AISHELL-3](https://www.openslr.org/93/) · [Kokoro Speech Dataset](https://mozilladatacollective.com/datasets/cmmknsho4014wmf087kvq5rc6)
-- 同じ場面の人物同士の声の対比と、一貫した人物の声についての実務的な考え方。第三者通知にも配役の参考資料を記録しています。 [Jay Myers](https://www.jaymyersvoiceover.com/blog-ideas/how-audiobook-narrators-make-characters-sound-distinct-believable-and-consistent) · [Malk Williams](https://www.linkedin.com/pulse/character-voices-audiobooks-7-key-considerations-malk-williams) · [Third-Party Notices](https://github.com/on22s/alexandria-audiobook-nya/blob/main/THIRD_PARTY_NOTICES.md#research-and-industry-practice-consulted)
+- 同じ場面の人物同士の声の対比と、一貫した人物の声についての実務的な考え方。第三者通知にも配役の参考資料を記録しています。 [Jay Myers](https://www.jaymyersvoiceover.com/blog-ideas/how-audiobook-narrators-make-characters-sound-distinct-believable-and-consistent) · [Malk Williams](https://www.linkedin.com/pulse/character-voices-audiobooks-7-key-considerations-malk-williams) · [Third-Party Notices](https://github.com/on22s/Side-Story/blob/main/THIRD_PARTY_NOTICES.md#research-and-industry-practice-consulted)
 
-参考研究、適応した内容、資料ごとの権利上の注意は [THIRD_PARTY_NOTICES.md](https://github.com/on22s/alexandria-audiobook-nya/blob/main/THIRD_PARTY_NOTICES.md) に記録しています。
+参考研究、適応した内容、資料ごとの権利上の注意は [THIRD_PARTY_NOTICES.md](https://github.com/on22s/Side-Story/blob/main/THIRD_PARTY_NOTICES.md) に記録しています。
 
 </details>
 
@@ -68,11 +68,11 @@ NyaはAA2の研究からも知見を得ています。以下は実験や評価�
 - ローカル音声生成、クローン、Voice Designを支えるQwen3-TTS。Alibaba Qwenチームに感謝します。 [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)
 - モデル実行とアダプター学習。SpeechBrainは声の検査用の話者埋め込みを提供します。 [PyTorch](https://pytorch.org/) · [Hugging Face Transformers](https://github.com/huggingface/transformers) · [PEFT](https://github.com/huggingface/peft) · [SpeechBrain](https://github.com/speechbrain/speechbrain)
 - アプリ配信と音声処理を支えるFastAPI、pydub、SoundFile、librosa、FFmpeg。Gradioは外部TTSクライアントに使います。 [FastAPI](https://github.com/fastapi/fastapi) · [pydub](https://github.com/jiaaro/pydub) · [SoundFile](https://github.com/bastibe/python-soundfile) · [librosa](https://github.com/librosa/librosa) · [FFmpeg](https://ffmpeg.org/) · [Gradio](https://github.com/gradio-app/gradio)
-- 付属ブラウザーUIの資産。固定版の取得元とライセンスをapp/static/vendorに保持しています。 [Bootstrap](https://github.com/twbs/bootstrap) · [Font Awesome](https://github.com/FortAwesome/Font-Awesome) · [Marked](https://github.com/markedjs/marked) · [DOMPurify](https://github.com/cure53/DOMPurify) · [app/static/vendor](https://github.com/on22s/alexandria-audiobook-nya/tree/main/app/static/vendor)
+- 付属ブラウザーUIの資産。固定版の取得元とライセンスをapp/static/vendorに保持しています。 [Bootstrap](https://github.com/twbs/bootstrap) · [Font Awesome](https://github.com/FortAwesome/Font-Awesome) · [Marked](https://github.com/markedjs/marked) · [DOMPurify](https://github.com/cure53/DOMPurify) · [app/static/vendor](https://github.com/on22s/Side-Story/tree/main/app/static/vendor)
 - インストールと起動の基盤。 [Pinokio](https://pinokio.computer/)
 - 任意のVoice Toolsを支えるllama.cpp、llama-cpp-python、Whisper、whisper.cpp、Silero VAD、pyannote.audio。ローカルLLM配信、書き起こし、発話検出、任意の話者分離に使い、基本手順とは別の導入・モデル要件があります。 [llama.cpp](https://github.com/ggml-org/llama.cpp) · [llama-cpp-python](https://github.com/abetlen/llama-cpp-python) · [OpenAI Whisper](https://github.com/openai/whisper) · [whisper.cpp](https://github.com/ggml-org/whisper.cpp) · [Silero VAD](https://github.com/snakers4/silero-vad) · [pyannote.audio](https://github.com/pyannote/pyannote-audio)
 
-謝辞は支持や推奨を意味しません。[ライセンス](https://github.com/on22s/alexandria-audiobook-nya/blob/main/LICENSE)、[第三者通知](https://github.com/on22s/alexandria-audiobook-nya/blob/main/THIRD_PARTY_NOTICES.md)、各モデル・データセット・依存関係の利用条件を補足し、置き換えるものではありません。
+謝辞は支持や推奨を意味しません。[ライセンス](https://github.com/on22s/Side-Story/blob/main/LICENSE)、[第三者通知](https://github.com/on22s/Side-Story/blob/main/THIRD_PARTY_NOTICES.md)、各モデル・データセット・依存関係の利用条件を補足し、置き換えるものではありません。
 
 [[ホーム|Home-ja-JP]] · [[インストール|Installation-ja-JP]] · [[初回手順|First-Audiobook-ja-JP]]
 

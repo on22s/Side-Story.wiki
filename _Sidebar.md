@@ -1,4 +1,4 @@
-**Alexandria Audiobook Nya**
+**Side Story**
 
 [[English|Home]] · [[简体中文|Home-zh-CN]] · [[日本語|Home-ja-JP]]
 
@@ -16,7 +16,7 @@
 - [[Troubleshooting]]
 - [[Acknowledgements]]
 
-[App repository](https://github.com/on22s/alexandria-audiobook-nya) · [Issues](https://github.com/on22s/alexandria-audiobook-nya/issues)
+[App repository](https://github.com/on22s/Side-Story) · [Issues](https://github.com/on22s/Side-Story/issues)
 
 ### 简体中文
 

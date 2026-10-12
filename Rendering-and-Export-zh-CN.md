@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Rendering-and-Export) · 简体中文 · [[日本語|Rendering-and-Export-ja-JP]]
+[English](https://github.com/on22s/Side-Story/wiki/Rendering-and-Export) · 简体中文 · [[日本語|Rendering-and-Export-ja-JP]]
 
 # 渲染、编辑与导出音频
 
@@ -47,9 +47,9 @@ Editor 中的每一行都包含 **Speaker（说话人）**、**Text（文本）*
 
 ### 内存与批处理
 
-在 **Setup（设置）**中，**Parallel Workers（并行工作数）**控制本地外层批大小或外部请求并发数。**Max Items/Batch（每批最大条目数）**可限制本地子批次大小；0 表示使用应用的估算值。请从较保守的数值开始，出现内存或显存不足错误后再降低这些值。
+在 **Setup（设置）**中，**Parallel Workers（并行工作数）**控制本地外层批大小或外部请求并发数。**Max Items/Batch（每批最大条目数）**可限制本地子批次大小；0 表示使用应用的估算值。**Auto-configure（自动配置）**会在 12–20 GB 显卡上将 Parallel Workers 设为 4（在 RX 9070 XT 上实测比 2 快约 23%，Whisper 召回率相同，并通过试听检查）。请从较保守的数值开始，出现内存或显存不足错误后再降低这些值。
 
-如果 LLM 共用同一块 GPU，请为它预留空间。可选的 **Compile Codec（编译编解码器）**会增加预热时间，其效果取决于软硬件组合。**Batch Seed（批次随机种子）**适用于本地批量 Custom/Clone/LoRA 生成；它并不保证每一种声音路径或安装环境都能产生完全相同的输出。请在自己的硬件上实测，不要假定某个吞吐量。
+如果 LLM 共用同一块 GPU，请为它预留空间。**Compile Codec（编译编解码器）**目前不起作用：固定版本的 TTS 库（qwen-tts 0.1.1）在编译代码之外解码，渲染速度不变。请保持关闭。**Batch Seed（批次随机种子）**适用于本地批量 Custom/Clone/LoRA 生成；它并不保证每一种声音路径或安装环境都能产生完全相同的输出。请在自己的硬件上实测，不要假定某个吞吐量。
 
 ## 检查整体演绎
 
@@ -138,4 +138,4 @@ Require ready 检查的是用户设置的声音就绪状态，不是音频完整
 
 ## 来源
 
-已对照发布的 main 提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核验：[Editor 和 Result 控件](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L2627-L2870)、[渲染与导出界面](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js)、[导出与就绪检查路由](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/editor.py)、[声音漂移参考](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_drift.py)、[说话人分析环境](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_reference.py#L56-L72)，以及[文本块编辑、停顿、章节检测和音频拼接](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/project.py)。
+已对照发布的 main 提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核验：[Editor 和 Result 控件](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L2627-L2870)、[渲染与导出界面](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js)、[导出与就绪检查路由](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/editor.py)、[声音漂移参考](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_drift.py)、[说话人分析环境](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_reference.py#L56-L72)，以及[文本块编辑、停顿、章节检测和音频拼接](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/project.py)。

@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Scripts-and-Review) · 简体中文 · [[日本語|Scripts-and-Review-ja-JP]]
+[English](https://github.com/on22s/Side-Story/wiki/Scripts-and-Review) · 简体中文 · [[日本語|Scripts-and-Review-ja-JP]]
 
 # 脚本与审校
 
@@ -26,6 +26,13 @@
 3. 在台词之外单独添加演绎指示。
 
 原文中写出的发声词仍属于文本本身。不要以为一条情绪指示就能替代文本中本应保留的笑声、喘息声或其他词语。
+
+**Preserve source words（保留原文词语）**（本选项卡上的复选框）会在标注和审校中按顺序保留所有原文词语。词语被改动的脚本不会发布，被改动的文本块也不会渲染。数字和符号仍可能在之后的语音准备中展开。默认关闭，详见[原文保留策略（英文）](https://github.com/on22s/Side-Story/blob/main/docs/literal_source_policy.md)。
+
+**Setup → Prompt Settings (Advanced)** 中还有两项相关设置：
+
+- **Step 1: model output format（第 1 步：模型输出格式）**：*Full text*（默认）或 *Compact labels*（实验性）。后者发送编号句子，只要求模型返回每句的标签；回答不可用的文本块会退回全文方式。仅影响无法由引号确定的文本块。
+- **Step 3: extra text around each request（第 3 步：每个请求周围的额外文本）**：为演绎指示请求添加只读的上下文，单侧 0–1,000,000 字符，默认 0。Step 3 不再重复发送同一请求中已有的行。实测 4,000 字符时质量没有可测量的提升，除测试外请保持 0；超过 20,000 字符需要已知的模型上下文长度。
 
 使用 **Generation Logs（生成日志）**查看进度和错误。日志面板也提供单本及批量生成、审校的日志下载。在手动传输模式下，应用会等待每次答复；请使用 **Show the prompt（显示提示词）**，复制请求，将答复粘贴到 **Model reply（模型回复）**，再选择 **Submit reply（提交回复）**。LLM 的答复仍然必须通过应用的校验。
 
@@ -57,7 +64,7 @@
 
 ## 选择合适的审校方式
 
-**Review Script (Optional)（审校脚本，可选）**会再次调用 LLM，检查说话人分配、旁白与对话的边界，以及演绎指示。文本保真检查仍会启用，但结果依然需要人工检查。
+**Review Script (Optional)（审校脚本，可选）**会再次调用 LLM，检查说话人分配、旁白与对话的边界，以及演绎指示。文本保真检查仍会启用，但结果依然需要人工检查。如果审校开始时 GPU 显存已满，审校会立即停止并给出提示，而不是反复重试；释放显存（例如卸载占用显存的模型）后再开始。
 
 **Contextual Review (+/- N)（上下文审校，前后 N 条）**会向模型提供相邻条目，帮助处理有歧义的段落。其 **Context Window（上下文窗口）**可设置为两侧各 1–12 个条目，初始值为 4。此字段不会改变普通的 Review Script 审校。
 
@@ -114,4 +121,4 @@
 
 ## 来源
 
-已对照发布的 main 提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核验：[Script 控件](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L1469-L1744)、[生成与恢复界面](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js)、[保存与加载行为](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py)，以及[原文比对](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/merge_integrity.py)。
+已对照发布的 main 提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核验：[Script 控件](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L1469-L1744)、[生成与恢复界面](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js)、[保存与加载行为](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py)，以及[原文比对](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/merge_integrity.py)。

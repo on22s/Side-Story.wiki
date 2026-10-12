@@ -1,4 +1,4 @@
-[English](https://github.com/on22s/alexandria-audiobook-nya/wiki/Troubleshooting) · 简体中文 · [[日本語|Troubleshooting-ja-JP]]
+[English](https://github.com/on22s/Side-Story/wiki/Troubleshooting) · 简体中文 · [[日本語|Troubleshooting-ja-JP]]
 
 # 故障排查
 
@@ -73,7 +73,7 @@ Windows 上无法使用进程级 **Pause/Resume**（暂停／继续）。对于�
 
 ## 第一次渲染似乎卡住了
 
-首次使用时，可能需要下载 TTS 模型、加载权重或预热内核。在认定进程无响应之前，请先观察终端以及网络／磁盘活动。**Compile Codec**（编译编解码器）还可能增加一次单独的预热。
+首次使用时，可能需要下载 TTS 模型、加载权重或预热内核。在认定进程无响应之前，请先观察终端以及网络／磁盘活动。**Compile Codec**（编译编解码器）目前不起作用，因此不是首次运行缓慢的原因。
 
 如果日志报告下载失败，请检查网络访问、可用磁盘空间和 Hugging Face 的可用性。模型权重与应用的 Git 检出目录相互独立。如果模型访问权限或速率限制要求令牌，请使用已获授权的 `HF_TOKEN`；不要将令牌发布到日志或 issue 中。
 
@@ -95,8 +95,9 @@ Windows 上无法使用进程级 **Pause/Resume**（暂停／继续）。对于�
 1. 在 Setup（设置）中调低 **Parallel Workers**（并行工作进程数）和 **Max Items/Batch**（每批最大条目数）。
 2. 关闭其他占用大量 GPU 资源的任务，并检查 LLM 是否与音频任务共用同一块显卡。
 3. 准确设置 **Runs on this machine's GPU?**（是否在本机 GPU 上运行？），以便应用协调 LLM 和音频任务。错误地选择“No”（否）可能使争用资源的任务同时运行。
-4. 如果失败发生在编译／预热阶段，请关闭 **Compile Codec**（编译编解码器）后测试。只有在你的软硬件栈支持时才启用它，并在预热后进行比较。
-5. 在处理整本书之前，先重试少量待处理分块。
+4. 保持 **Compile Codec**（编译编解码器）关闭；它目前对速度没有影响。运行 **Auto-configure（自动配置）**为显卡选择批大小。
+5. 如果 **Review Script（审校脚本）**提示 GPU 显存已满并立即停止，请释放显存（例如卸载占用显存的模型）后重新开始审校。
+6. 在处理整本书之前，先重试少量待处理分块。
 
 在支持的情况下，**Render Pending**（渲染待处理项）会自动使用本地批处理。Voice Design（声音设计）和 Character Ensemble（角色组合）路径按顺序执行，因此增加工作进程数并不是通用的提速方法。CPU 可以作为回退方案，但可能不适合长时间任务。请参阅[[渲染与导出|Rendering-and-Export-zh-CN]]。
 
@@ -155,4 +156,4 @@ MP3 编码失败时，单个分块可能会回退为 WAV；但合并 MP3 仍然�
 
 ## 来源
 
-依据已发布的 main 分支版本 `8c7a33cb310ab9264594a09ca27e48271585094f` 核对：[README 故障排查](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md#troubleshooting)、[启动器启动流程](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/start.js)、[界面控件](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html)、[设备解析](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py)、[LLM 连接测试](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/system.py)、[手动请求与书籍预检](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/script.py)、[环境诊断](https://github.com/on22s/alexandria-audiobook-nya/blob/8c7a33cb310ab9264594a09ca27e48271585094f/env_doctor.py)。
+依据已发布的 main 分支版本 `8c7a33cb310ab9264594a09ca27e48271585094f` 核对：[README 故障排查](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/README.md#troubleshooting)、[启动器启动流程](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/start.js)、[界面控件](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html)、[设备解析](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/device_utils.py)、[LLM 连接测试](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/system.py)、[手动请求与书籍预检](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/script.py)、[环境诊断](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/env_doctor.py)。
