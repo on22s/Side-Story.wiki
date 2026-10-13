@@ -16,6 +16,8 @@
 
 環境検査は音声生成やGPU互換性の実測ではありません。この翻訳はコード／UI参照で、実行試験はしていません。
 
+台本生成中のモデルの応答はすべて `logs/llm_responses.log`（レビューは `logs/review_responses.log`）にあります。隣の `*.requests.log` には各応答を生んだリクエストが `request=` ID で対応付けて記録され、問題の応答を再現できます。報告に添付する前に、非公開の本文が含まれていないか確認してください。
+
 ## 起動しない／Open Web UIが出ない
 
 1. ターミナルの最初のtraceback、`ModuleNotFoundError`、`ImportError`、Address already in useを確認。

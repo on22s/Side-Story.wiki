@@ -38,6 +38,10 @@ Use **Generation Logs** to follow progress and errors. The log panel also provid
 
 When generation ends, inspect the script in **Editor**, especially chapter boundaries, dialogue mixed with narration, unnamed speakers, unusual punctuation, and names that could refer to more than one person.
 
+### Choose the attribution prompt
+
+Setup's **Attribution prompt** sets how step 2 asks the model who speaks each line. `michel2_full` is the default. `michel2_spoken` asks only about the spoken lines and fills narration in code, so the model cannot move a speaker onto a "said X" tag. On Qwen3-14B without an adapter it scored 70.1% against 63.6% on a three-book gold set, with about 3× less step-2 time ([measurement](https://github.com/on22s/alexandria-audiobook2/blob/main/docs/features/spoken-only-attribution.md)). Other models are not measured yet; if you serve an attribution adapter, keep the prompt it was trained on. Hover the ⓘ beside any setting for what it does and, where there is a measurement, a recommendation.
+
 ## Pause, cancel, resume, or start again
 
 These controls have different purposes:
@@ -79,6 +83,10 @@ An unchanged script with an already completed review may be skipped. Select **Re
 ### Delivery warnings
 
 The Editor may show **Needs delivery review** when the delivery pass exhausted its retries and used generic instructions. The warning preserves the text and speakers but tells you which delivery directions need attention. Edit those directions manually, or use **Retry delivery only** when offered. Afterward, inspect the refreshed warnings and regenerate audio for changed lines.
+
+### Labels-only review (opt-in)
+
+Set `prompts.review_labels_only` to `true` in configuration, or run `review_script.py --labels-only`, to have review return only each line's speaker and delivery note. It never retypes the text, so a changed comma or a moved speech tag can no longer make review throw away a batch's speaker fixes. It cannot split or merge lines; the normal review still can ([details](https://github.com/on22s/alexandria-audiobook2/blob/main/docs/features/labels-only-review.md)).
 
 ## Check source fidelity
 

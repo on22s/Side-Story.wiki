@@ -16,6 +16,8 @@
 
 环境检查不会渲染音频，也不能证明 GPU 兼容性。本指南已对照代码和界面核查，但未进行应用／GPU 运行时测试。
 
+脚本生成时模型的每一条回复都在 `logs/llm_responses.log`（审校为 `logs/review_responses.log`）。旁边的 `*.requests.log` 用 `request=` 编号记录了产生每条回复的完整请求，可以原样重放出错的回复。附到问题报告前，请检查其中是否含有不公开的书籍正文。
+
 ## 应用无法启动，或始终不显示 Open Web UI
 
 1. 在启动器终端中查找 `ModuleNotFoundError`、`ImportError`、“Address already in use”（地址已被占用），或第一段回溯信息。

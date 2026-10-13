@@ -23,6 +23,10 @@
 
 終了後はEditorで、章境界、会話と地の文の混在、無名話者、特殊な句読点、複数人物を指し得る名前を点検します。
 
+### 話者判定プロンプトを選ぶ
+
+Setup の **Attribution prompt** は、第 2 段階でモデルに話者を尋ねる方法を決めます。既定は `michel2_full` です。`michel2_spoken` は会話行だけを尋ね、地の文はコードで埋めるため、話者が「〜は言った」の行に移ることがありません。Qwen3-14B（アダプターなし）では 3 冊の正解データで 70.1%（`michel2_full` は 63.6%）、第 2 段階は約 3 倍速くなりました（[測定・英語](https://github.com/on22s/alexandria-audiobook2/blob/main/docs/features/spoken-only-attribution.md)）。他のモデルは未測定です。アダプターを使う場合は学習時のプロンプトのままにしてください。各設定の横の ⓘ にカーソルを合わせると、設定の意味と、測定がある場合は推奨値が表示されます。
+
 ## 一時停止、キャンセル、再開、やり直し
 
 - **Pause / Resume** は対応ワーカーを一時停止／続行します。Windowsでは一時停止できません。
@@ -60,6 +64,10 @@
 ### 読み方の警告
 
 **Needs delivery review** は再試行を使い切り、一般的な指示に置き換えた箇所を示します。本文と話者は保持されます。手動で修正するか、表示される **Retry delivery only** を使い、更新後の警告を確認して該当音声を再生成します。
+
+### ラベル専用レビュー（任意）
+
+設定で `prompts.review_labels_only` を `true` にするか、`review_script.py --labels-only` を実行すると、レビューは各行の話者と指示だけを返します。本文を書き直さないため、句読点の変化や話者表示の移動で、その範囲の話者の修正が失われることがありません。行の分割・結合はできません。通常のレビューでは可能です（[詳細・英語](https://github.com/on22s/alexandria-audiobook2/blob/main/docs/features/labels-only-review.md)）。
 
 ## 原文との照合
 

@@ -16,6 +16,8 @@ Return to [[Home|Home]] · Related: [[Updates and Backups|Updates-and-Backups]]
 
 Environment checks do not render audio or prove GPU compatibility. This guide was checked against code and UI, without an application/GPU runtime test.
 
+Every model reply during script generation is in `logs/llm_responses.log` (review: `logs/review_responses.log`). The `*.requests.log` file beside each holds the exact request behind every reply, matched by its `request=` id, so a bad reply can be replayed. Check both for private book text before attaching them to a report.
+
 ## The app will not start or Open Web UI never appears
 
 1. Look for `ModuleNotFoundError`, `ImportError`, “Address already in use,” or the first traceback in the launcher terminal.

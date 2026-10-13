@@ -38,6 +38,10 @@
 
 生成结束后，请在 **Editor（编辑器）**中检查脚本，尤其留意章节边界、与旁白混杂的对话、未命名说话人、特殊标点，以及可能指代多个人的名字。
 
+### 选择说话人判断提示词
+
+Setup 中的 **Attribution prompt** 决定第 2 步如何询问模型每句话是谁说的。默认是 `michel2_full`。`michel2_spoken` 只询问对话行，旁白由代码填入，因此模型不会把说话人放到“某某说”那一行上。在 Qwen3-14B（不加适配器）上，它在三本书的金标数据上达到 70.1%（`michel2_full` 为 63.6%），第 2 步耗时约为三分之一（[测量（英文）](https://github.com/on22s/alexandria-audiobook2/blob/main/docs/features/spoken-only-attribution.md)）。其他模型尚未测量；使用归属适配器时，请保持它训练时所用的提示词。把鼠标停在每个设置旁的 ⓘ 上，可以看到它的作用，以及有测量依据时的推荐值。
+
 ## 暂停、取消、恢复或重新开始
 
 这些控件各有用途：
@@ -79,6 +83,10 @@
 ### 演绎警告
 
 当演绎处理阶段用尽重试次数、改用通用指示时，Editor 可能会显示 **Needs delivery review（需要检查演绎指示）**。该警告保留了文本和说话人，同时指出哪些演绎指示需要留意。请手动编辑这些指示，或在提供该操作时使用 **Retry delivery only（仅重试演绎指示）**。完成后，请检查更新后的警告，并为已修改的行重新生成音频。
+
+### 仅标签审校（可选）
+
+在配置中把 `prompts.review_labels_only` 设为 `true`，或运行 `review_script.py --labels-only`，审校就只返回每一行的说话人和语气说明。它不会重写正文，因此一个逗号的变化或说话标记的移动，不会再让审校丢掉整批的说话人修正。它不能拆分或合并行；普通审校仍然可以（[详情（英文）](https://github.com/on22s/alexandria-audiobook2/blob/main/docs/features/labels-only-review.md)）。
 
 ## 检查原文保真度
 
