@@ -8,7 +8,7 @@
 
 **第一次使用？[[安装应用|Installation-zh-CN]] → [[制作你的第一本有声书|First-Audiobook-zh-CN]]。**
 
-Side Story 的核心流程分为五个选项卡：**Setup（设置）→ Script（脚本）→ Voices（声音）→ Editor（编辑器）→ Result（结果）**。先用一小段文字和预设声音试一试。需要时，再使用声音设计、声音克隆、LoRA 训练和数据集工具。
+Side Story 的核心流程分为五个选项卡：**Setup（设置）→ Script（脚本）→ Voices（声音）→ Editor（编辑器）→ Result（结果）**。**Workspace（工作区）**选项卡显示所选书籍、已保存的进度、正在运行的工作和已保存的书，并提供带试听检查点的简短指南；打开指南不会启动任何任务。先用一小段文字和预设声音试一试。需要时，再使用声音设计、声音克隆、LoRA 训练和数据集工具。
 
 ## 开始使用与配置
 
@@ -45,6 +45,6 @@ Side Story 的核心流程分为五个选项卡：**Setup（设置）→ Script�
 
 ## 关于本指南
 
-本 Wiki 介绍 `main` 分支上的 Side Story 应用，已于 2026 年 10 月 10 日对照 [commit 8c7a33c](https://github.com/on22s/Side-Story/tree/8c7a33cb310ab9264594a09ca27e48271585094f) 核实。指南内容已与源代码和界面定义核对；此次文档更新没有实际测试安装、GPU 渲染或各平台性能。较新的应用版本可能会更改界面标签或行为。
+本 Wiki 介绍 `main` 分支上的 Side Story 应用，已于 2026 年 10 月 10 日对照 [commit 8c7a33c](https://github.com/on22s/Side-Story/tree/8c7a33cb310ab9264594a09ca27e48271585094f) 核实。指南内容已与源代码和界面定义核对；此次文档更新没有实际测试安装、GPU 渲染或各平台性能。较新的应用版本可能会更改界面标签或行为。2026 年 10 月 26 日从 Alexandria Audiobook2 合并的功能相关各节，已对照 [commit d72b42d](https://github.com/on22s/Side-Story/tree/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb) 核验；各页面的来源部分注明了具体范围。
 
 [应用仓库](https://github.com/on22s/Side-Story) · [README](https://github.com/on22s/Side-Story/blob/main/README.md) · [报告问题](https://github.com/on22s/Side-Story/issues) · [MIT 许可证](https://github.com/on22s/Side-Story/blob/main/LICENSE)

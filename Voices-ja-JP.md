@@ -52,7 +52,7 @@ Voice DesignはローカルTTSが必要です。直接生成と、デザイン�
 
 利用権限のある録音と声だけを使ってください。アプリの確認操作が所有権や許諾を証明するわけではありません。
 
-1. 話者カードの **Clone voice → Upload** でWAV、MP3、FLAC、OGGを選びます。
+1. 話者カードの **Clone voice → Upload** でWAV、MP3、FLAC、OGGを選びます。ステレオ録音では **Audio channel** で **Mixed (default)**、**Left**、**Right** を選べます。**Preview first 10 seconds** は選んだチャンネルを再生するだけで、取り込みや処理は始めません。チャンネルを変えたら再度プレビューします。
 2. **Import reference clip → Exact transcript of the clip** に実際の発話を書き起こします。要約や後で読ませたい文ではありません。
 3. 分かれば **Source title**、**Source URL**、**Rights basis** を記録します。任意ですが後の確認に役立ちます。
 4. 実際に権利がある場合だけ **I have the right to use this voice** を選び、**Import** を押します。
@@ -79,6 +79,10 @@ Voice DesignはローカルTTSが必要です。直接生成と、デザイン�
 完了後に人物説明と参照音声を確認します。personaは人物説明、voiceは割り当てた音です。**Approve persona**、**Mark persona reviewed**、**Reject persona** と、対応する声の操作は別々に記録します。
 
 中断時は **Manual persona recovery** で **Recovery target** を確認し、**Copy prompt** と **Persona JSON** を使えます。**Validate & save** は保存、**Validate & resume** は保存と続行要求です。対象人物と回復後の結果を確認してください。
+
+各ペルソナの声は、その人物自身の台詞の1行から作られます。**Setup → Audio & timing → Voice Design text length (characters)** でその行の **Min** と **Max**（最大500）を設定します。「Okay」のような短すぎる行は声の判断が難しく、クローン参照としても弱くなります。長い行は文末で切られます。範囲に合う行がなければ、最も近い短い行を使います。次回のペルソナ生成から適用されます。
+
+特定の人物で別の行を試すには、その人物のカードで **Design from one of their lines…** を開き（状態カードではその状態の行だけが表示されます）、行を選んで **Design** を押します。カードの既存の説明を再利用し、LLMへの追加要求はありません。置き換えられた声は同じカードの **Saved candidates** に残り、使用や削除ができます。
 
 **Suggest LoRA Voices** はダウンロード済みLoRAとのLLMによる対応提案です。同じApply toの範囲を使います。**Apply all** 前に確認し、適用しない場合は **Dismiss** を使います。
 
@@ -112,5 +116,7 @@ Editorの **Voice changes here** はその行以降のスタイルを設定し�
 ブラウザー下書きはバックアップではありません。[[更新とバックアップ|Updates-and-Backups-ja-JP]]に従い、データ、参照、アダプター、配役を保持します。次へ：[[音声生成と書き出し|Rendering-and-Export-ja-JP]]。
 
 ## 参照元
+
+Audio channel、Voice Design text length、行からの声のデザインは `d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb` で確認：[チャンネル選択](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-audio-channels.js)、[声のカードと行からのデザイン](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-core.js)、[Setupの説明文](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-help.js)。
 
 英語版の確認元（元の確認リビジョンを保持）： `8c7a33cb310ab9264594a09ca27e48271585094f`: [voice UI and save behavior](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [reference import UI](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-scripts.js), [reference validation](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_reference_import.py), and [TTS capabilities](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/tts.py).

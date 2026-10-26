@@ -28,9 +28,15 @@ Alexandriaと同じPCですでにLM Studioを起動し、指示に従うモデ�
 
 構造化出力の指示に従うモデルを使い、短い文章で試してください。モデルサイズ、推論設定、文脈上限、ハードウェア要件は異なります。特定モデルの精度や速度は保証しません。
 
+## Setupの構成
+
+Setupは **Connection**（サーバー、モデル、認証情報）、**Limits & retries**、**Speech engine**、**Audio & timing**、**Generation**、**Script strategy**、**Prompt studio** のカテゴリーに分かれています。**Settings category** で切り替えます。他カテゴリーの編集は切り替えても保持され、**Save Configuration** で編集した全カテゴリーをまとめて適用します。
+
+**Find a setting** は設定のラベルと説明文を検索して該当の欄へ移動します。入力済みの値は検索せず、何も保存しません。**Preview changes** は保存前に変更内容を表示します。
+
 ## APIを接続する
 
-**1. Setup → LLM Settings (Script Generation)** を開きます。
+**1. Setup** を開き、**Connection** カテゴリーを選びます。
 
 1. **LLM Location** の **Local** または **Remote (Thunder / network)** を選びます。各プロファイルは接続・提供元設定を別々に保持します。ラベルではなく実際のURLとfailover先で送信先を判断してください。
 2. **Base URL** を設定します。例はLM Studioの `http://localhost:1234/v1`、Ollamaの `http://localhost:11434/v1` です。サーバー起動とモデル読み込みは別途行い、自分の実際のポートを使います。
@@ -66,11 +72,15 @@ Alexandriaと同じPCですでにLM Studioを起動し、指示に従うモデ�
 
 ## タイムアウト、再試行、failover
 
+以下は **Limits & retries** カテゴリーにあり、**Connection** で選んだLLMの接続先ごとに設定します。
+
 - **Request timeout (seconds)**：1要求の待ち時間。遅いが動いているサーバーには延長が役立つ場合がありますが、誤URLは直せません。
 - **Connect timeout (seconds)**：接続確立の待ち時間。
 - **Minimum interval (seconds)**：要求間隔。提供元のレート制限に合わせます。
 - **API retries** とbackoff欄：失敗時の再試行と待ち時間の増やし方。
 - **When retries run out**：**Fail the chunk** または **Pause and wait for me**。後者は修復後に **Resume** で同じ要求を再試行するための待機です。Windowsはプロセスの一時停止／再開に非対応なので、[[チェックポイントでの再開|Scripts-and-Review-ja-JP]]を参照します。
+
+**Generation → Global input ceiling (tokens)** はLLM要求の大きさの上限を任意で設定します。空欄なら既存の文脈チェックのままです。
 
 **Fail over to the other profile when this one gives up** は、再試行枯渇やコンテンツポリシー拒否後に別プロファイルへ切り替えます。先に接続と設定を確認してください。ローカルから外部への切り替えは本文送信と課金を伴う場合があります。開始時の確認を読み、受け入れられない送信先なら無効にします。警告は料金見積もりや支出上限ではありません。
 
@@ -97,5 +107,7 @@ Pinokioの **Start LLM: Gemma 4 (Voice Tools)** と **Start LLM: Qwen 2.5 14B (V
 [[トラブルシューティング|Troubleshooting-ja-JP]] · [[音声生成と書き出し|Rendering-and-Export-ja-JP]]
 
 ## 参照元
+
+Setupのカテゴリー、設定検索、変更プレビュー、Global input ceilingは `d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb` で確認：[Setupの構成とラベル](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/index.html)、[設定の説明文](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-help.js)。
 
 英語版の確認元（元の確認リビジョンを保持）： `8c7a33cb310ab9264594a09ca27e48271585094f`: [Setup and manual UI](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html), [save/test UI behavior](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [connection probe](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/system.py), [provider options and key resolution](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/llm_provider.py), [manual requests and book preflight](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/script.py), [bundled LLM launcher](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/start_llm.js).

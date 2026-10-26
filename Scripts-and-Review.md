@@ -29,10 +29,11 @@ Written vocalizations remain part of the source text. Do not assume an emotional
 
 **Preserve source words** (a checkbox on this tab) keeps every source word, in order, through annotation and review. A script whose words changed is not published, and a changed chunk is not rendered. Speech preparation may still expand numbers and symbols later. It is off by default; see the [literal source policy](https://github.com/on22s/Side-Story/blob/main/docs/literal_source_policy.md).
 
-Two related settings are in **Setup → Prompt Settings (Advanced)**:
+Two related settings are in **Setup → Script strategy**:
 
 - **Step 1: model output format**: *Full text* (default) or *Compact labels* (experimental). Compact labels sends numbered sentences and asks only for a label per sentence; a chunk whose compact answer is unusable falls back to full text. It only affects chunks the quote marks don't settle.
 - **Step 3: extra text around each request**: read-only surrounding text for delivery-note requests, in characters per side (0–1,000,000; default 0). Step 3 no longer repeats lines that are already in the same request. No quality gain was measured at 4,000 characters, so leave it at 0 unless you are testing; values above 20,000 need a known model context.
+- **Step 3: delivery notes**: **Current notes** (default) or one of three experimental modes that also ask the model how each line answers the one before it and mark pauses (a beat, a cut-off, trailing off) that become silence between lines. The experimental modes are off by default, are being evaluated in a blind listening test, and need the default Step 3 prompt preset. Changing this setting restarts an unfinished book instead of resuming it.
 
 Use **Generation Logs** to follow progress and errors. The log panel also provides downloads for single and batch generation and review logs. In manual transport, the app waits for each answer; use **Show the prompt**, copy the request, paste the answer into **Model reply**, and select **Submit reply**. An LLM answer still has to pass the app's validation.
 
@@ -101,6 +102,20 @@ Important limits:
 
 Under **Saved Scripts**, **Audit** checks a saved script and reports blocking findings and items needing manual review. An audit without findings is still not a listening test or a guarantee of correct casting.
 
+## Keep only a later part of the book
+
+**Keep a later part of this book** in Script removes a prefix from the current saved script, for example front matter you do not want narrated. Search with **Find the first entry to keep**, choose the entry, then select **Preview scope**. The preview checks the exact source words, the chunk boundary, voices and saved audio before anything changes. **Apply reviewed scope** makes the change while keeping unaffected voices, audio and take history; the original source stays on disk. **Undo scope change** reverses it, and **Discard undo; keep current scope** makes it permanent.
+
+## Review character identities
+
+**Review character identities and source quotes** in Script lets you check recurring names, aliases and ambiguous characters before the cast is updated for future script generation. Accepted text, voices and audio stay as they are. Use **Load or reload character review**, then:
+
+- **Merge selected** combines identities; **When merging selected characters, keep** chooses which one survives, and the others are retired.
+- **Split selected character** separates one identity. Name the new character, and supply a supporting source quote before approval. **Give both split characters new identities** retires the original instead of keeping it for one of them.
+- **Retire selected**, **Add character**, and **Import an exported roster** cover the remaining cases. Review every imported identity and quote against this book.
+
+Then **Review draft changes**, confirm **I reviewed the character identities and quote locations.**, and **Approve reviewed roster**. Any later edit clears that confirmation. **Undo last approval** reverses the most recent approval, and **Export approved roster** saves the result for reuse.
+
 ## Save and load without losing the current work
 
 Under **Saved Scripts**, enter a name and select **Save Current**. The saved item includes the current annotated script and, when present, voice configuration. The **voices** badge identifies a saved voice configuration.
@@ -128,5 +143,7 @@ For batch review, enable **Review saved books** and select saved scripts in read
 After generation or review, continue with [[Voices|Voices]], then [[Rendering and Export|Rendering-and-Export]].
 
 ## Sources
+
+Script strategy settings, source scope and character review were checked against shipped main at `d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb`: [Script and Setup controls](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/index.html) and [their help text](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-help.js).
 
 Checked against shipped main commit `8c7a33cb310ab9264594a09ca27e48271585094f`: [Script controls](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L1469-L1744), [generation and recovery UI](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [save and load behavior](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py), and [source comparison](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/merge_integrity.py).

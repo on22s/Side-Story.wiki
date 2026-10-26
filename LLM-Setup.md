@@ -30,9 +30,15 @@ Other routes and detailed troubleshooting are below. You do not need to configur
 
 For all routes, use a model that follows structured-output instructions and test a short passage. Model size, reasoning settings, available context, and hardware needs vary. This guide does not promise a particular model's accuracy or speed.
 
+## Find your way around Setup
+
+Setup is divided into categories: **Connection** (server, model and credentials), **Limits & retries**, **Speech engine**, **Audio & timing**, **Generation**, **Script strategy**, and **Prompt studio**. Choose one with **Settings category**. Edits in other categories are kept while you switch, and **Save Configuration** applies all edited categories together.
+
+**Find a setting** searches the labels and help text of the available settings and jumps to the control. It does not search the values you have entered, and it does not save anything. **Preview changes** shows what saving would change before you commit to it.
+
 ## Connect a local or remote API
 
-Open **1. Setup** and find **LLM Settings (Script Generation)**.
+Open **1. Setup** and choose the **Connection** category.
 
 1. Choose **LLM Location**:
    - **Local** for your local profile
@@ -76,13 +82,15 @@ Manual transport applies to LLM requests. It does not make external TTS local or
 
 ## Timeouts, retries, and optional failover
 
-The profile exposes these controls:
+The **Limits & retries** category holds these controls for the LLM location chosen in **Connection**:
 
 - **Request timeout (seconds):** how long an individual request may take. Raising it can help a slow but functioning server; it cannot fix an incorrect URL or a model that never answers.
 - **Connect timeout (seconds):** time allowed to establish the connection.
 - **Minimum interval (seconds):** spacing between requests, useful for provider rate limits.
 - **API retries** and the backoff fields: how failures are retried and how the delay grows.
 - **When retries run out:** **Fail the chunk** or **Pause and wait for me**. The pause choice is intended to wait for recovery so **Resume** can retry the same request. Process pause/resume is unavailable on Windows; see [[Scripts and Review|Scripts-and-Review]] for checkpoint-based cancellation/resume guidance.
+
+**Generation → Global input ceiling (tokens)** optionally caps the size of any LLM request. Leave it blank to keep the existing context checks.
 
 **Fail over to the other profile when this one gives up** lets the remaining run switch profiles after exhausted retries or a content-policy refusal. Configure and test the alternative beforehand. Local-to-remote failover can disclose text and incur charges; read the confirmation before starting. Disable failover if the alternate destination is not acceptable. A provider warning is not a cost estimate or a spending cap.
 
@@ -109,5 +117,7 @@ Pinokio includes **Start LLM: Gemma 4 (Voice Tools)** and **Start LLM: Qwen 2.5 
 Connection problems: [[Troubleshooting|Troubleshooting]]. Audio configuration and outputs: [[Rendering and Export|Rendering-and-Export]].
 
 ## Sources
+
+Setup categories, setting search, change preview and the global input ceiling were checked against shipped main at `d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb`: [Setup layout and labels](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/index.html) and [setting help text](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-help.js).
 
 Verified against shipped main at `8c7a33cb310ab9264594a09ca27e48271585094f`: [Setup and manual UI](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html), [save/test UI behavior](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [connection probe](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/system.py), [provider options and key resolution](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/llm_provider.py), [manual requests and book preflight](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/script.py), [bundled LLM launcher](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/start_llm.js).

@@ -58,7 +58,7 @@ Voice Design 需要本地 TTS。直接使用 Voice Design，与将设计好的�
 
 只导入你有权使用的录音和声音。应用会要求你确认，但它不会代你证明所有权或使用许可。
 
-1. 在说话人卡片上，选择 **Clone voice → Upload（克隆声音 → 上传）**，然后选择 WAV、MP3、FLAC 或 OGG 音频。
+1. 在说话人卡片上，选择 **Clone voice → Upload（克隆声音 → 上传）**，然后选择 WAV、MP3、FLAC 或 OGG 音频。对于立体声录音，可在 **Audio channel（音频声道）**中选择 **Mixed (default)（混合，默认）**、**Left（左）**或 **Right（右）**。**Preview first 10 seconds（预览前 10 秒）**只播放所选声道，不会导入片段或启动任何处理；更改声道后请重新预览。
 2. 在 **Import reference clip（导入参考片段）**中，填写 **Exact transcript of the clip（片段的准确转录文本）**。应逐字记录音频中实际说出的内容，而不是摘要，也不是希望克隆声音之后说出的台词。
 3. 如果有相关信息，请添加 **Source title（来源标题）**、**Source URL（来源网址）**和 **Rights basis（权利依据）**。这些是可选的来源记录字段；填写完整有助于后续检查。
 4. 仅在确实拥有相应权利时，勾选 **I have the right to use this voice（我有权使用此声音）**，然后点击 **Import（导入）**。
@@ -90,6 +90,10 @@ Voice Design 需要本地 TTS。直接使用 Voice Design，与将设计好的�
 完成后，请检查描述和参考音频。Persona 是角色描述；voice 是分配的声音。**Approve persona（批准角色设定）**、**Mark persona reviewed（标记角色设定已检查）**和 **Reject persona（拒绝角色设定）**控件，与对应的声音控件相互独立。请使用它们准确记录检查结果。
 
 如果生成停止，**Manual persona recovery（手动恢复角色设定）**可让你选择 **Recovery target（恢复目标）**，使用 **Copy prompt（复制提示词）**，并粘贴 **Persona JSON（角色设定 JSON）**。**Validate & save（校验并保存）**会保存角色设定；**Validate & resume（校验并恢复）**还会请求继续运行。请确保显示的目标和说话人正确，并在恢复后检查结果。
+
+每个角色设定的声音都基于该角色自己的一行台词设计。**Setup → Audio & timing → Voice Design text length (characters)（设置 → 音频与时序 → 声音设计文本长度，字符）**用于设置这行台词的 **Min（最小）**和 **Max（最大，最多 500）**。像 "Okay" 这样过短的台词难以判断声音，也只能作为较弱的克隆参考；较长的台词会在句末截断。没有符合范围的台词时，会使用最接近的较短台词。该范围在下次生成角色设定时生效。
+
+如果想为某个角色换一行台词，请在该角色的卡片上打开 **Design from one of their lines…（从其台词中选择一行来设计…）**（状态卡片只列出该状态下的台词），选择一行后点击 **Design（设计）**。这会复用卡片现有的描述，不会再次请求 LLM。被替换的声音会保留在同一卡片的 **Saved candidates（已保存的候选）**中，可以继续使用或删除。
 
 **Suggest LoRA Voices（推荐 LoRA 声音）**是独立的 LLM 辅助匹配工具，用于已下载的 LoRA 声音。它使用相同的 **Apply to（应用于）**范围。在选择 **Apply all（全部应用）**前，请检查建议；使用 **Dismiss（忽略）**则不会应用这些建议。
 
@@ -133,5 +137,7 @@ Ready 不代表通过试听，也不等同于 **Approve voice（批准声音）*
 浏览器草稿只是恢复辅助，不能替代备份。请保存脚本版本，并按照[[更新与备份|Updates-and-Backups-zh-CN]]的说明，备份应用数据、参考音频、适配器和角色阵容库。然后继续阅读[[渲染与导出|Rendering-and-Export-zh-CN]]。
 
 ## 来源
+
+音频声道选择、声音设计文本长度和从选定台词设计声音已对照发布的 main 提交 `d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb` 核验：[声道选择](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-audio-channels.js)、[声音卡片与按台词设计](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-core.js)、[Setup 说明文字](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-help.js)。
 
 已对照发布的 main 提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核验：[声音界面与保存行为](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js)、[参考音频导入界面](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-scripts.js)、[参考音频校验](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_reference_import.py)，以及 [TTS 能力](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/tts.py)。

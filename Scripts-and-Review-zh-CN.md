@@ -29,10 +29,11 @@
 
 **Preserve source words（保留原文词语）**（本选项卡上的复选框）会在标注和审校中按顺序保留所有原文词语。词语被改动的脚本不会发布，被改动的文本块也不会渲染。数字和符号仍可能在之后的语音准备中展开。默认关闭，详见[原文保留策略（英文）](https://github.com/on22s/Side-Story/blob/main/docs/literal_source_policy.md)。
 
-**Setup → Prompt Settings (Advanced)** 中还有两项相关设置：
+**Setup → Script strategy（设置 → 脚本策略）**中还有以下相关设置：
 
 - **Step 1: model output format（第 1 步：模型输出格式）**：*Full text*（默认）或 *Compact labels*（实验性）。后者发送编号句子，只要求模型返回每句的标签；回答不可用的文本块会退回全文方式。仅影响无法由引号确定的文本块。
 - **Step 3: extra text around each request（第 3 步：每个请求周围的额外文本）**：为演绎指示请求添加只读的上下文，单侧 0–1,000,000 字符，默认 0。Step 3 不再重复发送同一请求中已有的行。实测 4,000 字符时质量没有可测量的提升，除测试外请保持 0；超过 20,000 字符需要已知的模型上下文长度。
+- **Step 3: delivery notes（第 3 步：演绎指示）**：**Current notes（当前指示，默认）**，或三种实验模式之一。实验模式还会让模型说明每一行如何回应前一行，并标出会变成行间静音的停顿（停顿片刻、话被打断、话音渐弱）。实验模式默认关闭，正在进行盲听评估，并且需要默认的 Step 3 提示词预设。更改此设置会让未完成的书重新开始，而不是继续。
 
 使用 **Generation Logs（生成日志）**查看进度和错误。日志面板也提供单本及批量生成、审校的日志下载。在手动传输模式下，应用会等待每次答复；请使用 **Show the prompt（显示提示词）**，复制请求，将答复粘贴到 **Model reply（模型回复）**，再选择 **Submit reply（提交回复）**。LLM 的答复仍然必须通过应用的校验。
 
@@ -101,6 +102,20 @@ Setup 中的 **Attribution prompt** 决定第 2 步如何询问模型每句话�
 
 在 **Saved Scripts（已保存脚本）**下，**Audit（审计）**会检查已保存的脚本，并报告阻塞性问题和需要人工检查的项目。审计未发现问题也不等于通过试听，更不能保证角色分配正确。
 
+## 只保留书的后半部分
+
+Script 中的 **Keep a later part of this book（保留本书后面的部分）**会从当前已保存的脚本中删除开头部分，例如不想朗读的前言。用 **Find the first entry to keep（查找要保留的第一个条目）**搜索并选择条目，然后点击 **Preview scope（预览范围）**。预览会在任何更改之前核对确切的原文词语、文本块边界、声音和已保存的音频。**Apply reviewed scope（应用已审阅的范围）**会在保留未受影响的声音、音频和版本历史的同时完成更改，原始原文仍保留在磁盘上。**Undo scope change（撤销范围更改）**可撤销更改，**Discard undo; keep current scope（放弃撤销，保留当前范围）**则使其成为永久更改。
+
+## 审阅角色身份
+
+Script 中的 **Review character identities and source quotes（审阅角色身份与原文引文）**可在为后续脚本生成更新角色阵容之前，检查反复出现的名字、别名和容易混淆的角色。已接受的文本、声音和音频保持不变。点击 **Load or reload character review（加载或重新加载角色审阅）**后：
+
+- **Merge selected（合并所选）**用于合并身份；**When merging selected characters, keep（合并所选角色时保留）**决定保留哪一个，其余身份会被停用。
+- **Split selected character（拆分所选角色）**用于拆分一个身份。为新角色命名，并在批准前提供支持该角色的原文引文。启用 **Give both split characters new identities（为拆分后的两个角色都分配新身份）**时，原身份会被停用，而不是保留给其中一个角色。
+- 其余情况使用 **Retire selected（停用所选）**、**Add character（添加角色）**和 **Import an exported roster（导入已导出的角色名单）**处理。请对照本书逐一核对导入的身份和引文。
+
+然后点击 **Review draft changes（审阅草稿更改）**，勾选 **I reviewed the character identities and quote locations.（我已审阅角色身份和引文位置。）**，再点击 **Approve reviewed roster（批准已审阅的名单）**。之后的任何编辑都会清除这一确认。**Undo last approval（撤销上次批准）**可撤销最近一次批准，**Export approved roster（导出已批准的名单）**可保存结果以便复用。
+
 ## 保存和加载，同时避免丢失当前工作
 
 在 **Saved Scripts（已保存脚本）**下，输入名称并选择 **Save Current（保存当前脚本）**。保存项包含当前的标注脚本，以及已有的声音配置。**voices** 标记表示保存项带有声音配置。
@@ -128,5 +143,7 @@ Setup 中的 **Attribution prompt** 决定第 2 步如何询问模型每句话�
 生成或审校完成后，请继续阅读[[声音|Voices-zh-CN]]，然后参阅[[渲染与导出|Rendering-and-Export-zh-CN]]。
 
 ## 来源
+
+Script strategy 设置、范围更改和角色审阅已对照发布的 main 提交 `d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb` 核验：[Script 与 Setup 控件](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/index.html)、[说明文字](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-help.js)。
 
 已对照发布的 main 提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核验：[Script 控件](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L1469-L1744)、[生成与恢复界面](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js)、[保存与加载行为](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py)，以及[原文比对](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/merge_integrity.py)。

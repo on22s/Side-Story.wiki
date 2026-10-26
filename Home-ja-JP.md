@@ -8,7 +8,7 @@
 
 **初めての方は、[[インストール|Installation-ja-JP]] → [[最初のオーディオブック|First-Audiobook-ja-JP]]の順に進めてください。**
 
-基本の流れは **Setup → Script → Voices → Editor → Result** の5タブです。短い文章とプリセットの声で始め、必要に応じて声のデザイン、クローン、LoRA学習、データセットのツールを使います。画面上で探しやすいよう、このガイドでは英語のUIラベルをそのまま記載しています。
+基本の流れは **Setup → Script → Voices → Editor → Result** の5タブです。**Workspace** タブには選択中の本、保存済みの進捗、実行中の作業、保存済みの本が表示され、試聴の確認点付きの短いガイドも開けます（ガイドを開いても処理は始まりません）。短い文章とプリセットの声で始め、必要に応じて声のデザイン、クローン、LoRA学習、データセットのツールを使います。画面上で探しやすいよう、このガイドでは英語のUIラベルをそのまま記載しています。
 
 ## 起動と設定
 
@@ -45,6 +45,6 @@
 
 ## このガイドについて
 
-公開されている英語・中国語wikiのコミット `2531344c435f6e78b29bd9279915ae0f15bd8da4` と、Nyaの `main` [840d08c](https://github.com/on22s/Side-Story/tree/840d08cd20306f347950c6cd25deadf3bd69b654)（2026年10月10日取得）を参照した日本語版です。英語版の各ページにある旧版の確認元リンクも保持しています。ソースとUIを参照しましたが、この翻訳作業でインストール、GPU処理、音声生成の実行検証は行っていません。新しい版ではラベルや動作が変わる場合があります。Nyaは実用アプリであり、謝辞に記載されたAA2の研究がすべて実行環境に含まれるわけではありません。
+公開されている英語・中国語wikiのコミット `2531344c435f6e78b29bd9279915ae0f15bd8da4` と、Nyaの `main` [840d08c](https://github.com/on22s/Side-Story/tree/840d08cd20306f347950c6cd25deadf3bd69b654)（2026年10月10日取得）を参照した日本語版です。英語版の各ページにある旧版の確認元リンクも保持しています。ソースとUIを参照しましたが、この翻訳作業でインストール、GPU処理、音声生成の実行検証は行っていません。新しい版ではラベルや動作が変わる場合があります。2026年10月26日にAlexandria Audiobook2から取り込んだ機能の節は [commit d72b42d](https://github.com/on22s/Side-Story/tree/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb) で確認しました。各ページの参照元に対象を記載しています。Nyaは実用アプリであり、謝辞に記載されたAA2の研究がすべて実行環境に含まれるわけではありません。
 
 [リポジトリ](https://github.com/on22s/Side-Story) · [日本語README](https://github.com/on22s/Side-Story/blob/main/README_JA.md) · [マージ済みPR #17](https://github.com/on22s/Side-Story/pull/17) · [不具合報告](https://github.com/on22s/Side-Story/issues) · [MITライセンス](https://github.com/on22s/Side-Story/blob/main/LICENSE)

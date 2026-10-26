@@ -30,9 +30,15 @@ LLM 将原文转换为标注脚本，并支持审校和角色设定相关任务�
 
 无论选择哪种方式，都应使用能够遵循结构化输出指令的模型，并先测试一小段文字。模型规模、推理设置、可用上下文和硬件需求各不相同。本指南不保证任何特定模型的准确率或速度。
 
+## 了解 Setup 的布局
+
+Setup 分为以下类别：**Connection（连接，含服务器、模型与凭据）**、**Limits & retries（限制与重试）**、**Speech engine（语音引擎）**、**Audio & timing（音频与时序）**、**Generation（生成）**、**Script strategy（脚本策略）**和 **Prompt studio（提示词工作室）**。使用 **Settings category（设置类别）**切换。在其他类别中所做的修改切换后仍会保留，**Save Configuration（保存配置）**会一次应用所有已修改的类别。
+
+**Find a setting（查找设置）**会搜索各项设置的标签和说明文字，并跳转到对应控件。它不会搜索你已输入的值，也不会保存任何内容。**Preview changes（预览更改）**会在保存前显示将要更改的内容。
+
 ## 连接本地或远程 API
 
-打开 **1. Setup（1. 设置）**，找到 **LLM Settings (Script Generation)（LLM 设置：脚本生成）**。
+打开 **1. Setup（1. 设置）**，选择 **Connection（连接）**类别。
 
 1. 选择 **LLM Location（LLM 位置）**：
    - **Local（本地）**：使用本地配置
@@ -76,13 +82,15 @@ Base URL 必须能够从运行 Alexandria 的机器访问。在 Docker 中，`lo
 
 ## 超时、重试与可选故障转移
 
-配置中提供以下控制项：
+**Limits & retries（限制与重试）**类别中提供以下控制项，针对在 **Connection（连接）**中选择的 LLM 位置：
 
 - **Request timeout (seconds)（请求超时，秒）：** 单个请求允许花费的时间。增大该值可能有助于响应缓慢但工作正常的服务器；它无法修复错误的 URL，也无法解决模型始终不回答的问题。
 - **Connect timeout (seconds)（连接超时，秒）：** 允许用于建立连接的时间。
 - **Minimum interval (seconds)（最小间隔，秒）：** 请求之间的间隔，可用于应对服务提供方的速率限制。
 - **API retries（API 重试次数）**及退避字段：控制失败后的重试方式，以及等待时间如何增长。
 - **When retries run out（重试次数用尽时）：** **Fail the chunk（将该片段标记为失败）**或 **Pause and wait for me（暂停并等待我处理）**。暂停选项用于等待恢复，以便通过 **Resume（继续）** 重试同一个请求。Windows 不支持进程暂停/继续；有关基于检查点的取消与继续操作，请参阅[[脚本与审校|Scripts-and-Review-zh-CN]]。
+
+**Generation → Global input ceiling (tokens)（生成 → 全局输入上限，token）**可选择性地限制任意 LLM 请求的大小。留空则保持现有的上下文检查。
 
 **Fail over to the other profile when this one gives up（当前配置放弃时，故障转移到另一配置）** 允许在重试耗尽或因内容政策遭到拒绝后，将剩余任务切换到另一配置。请事先配置并测试备用方案。从本地故障转移到远程可能会披露文本并产生费用；开始前请阅读确认提示。如果无法接受备用目标，请关闭故障转移。服务提供方警告并不是费用估算或支出上限。
 
@@ -109,5 +117,7 @@ Pinokio 包含 **Start LLM: Gemma 4 (Voice Tools)（启动 LLM：Gemma 4，声�
 连接问题：[[故障排查|Troubleshooting-zh-CN]]。音频配置和输出：[[渲染与导出|Rendering-and-Export-zh-CN]]。
 
 ## 参考来源
+
+Setup 类别、设置搜索、更改预览和全局输入上限已对照发布的 main 提交 `d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb` 核验：[Setup 布局与标签](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/index.html)、[设置说明文字](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-help.js)。
 
 已对照项目主分支（`main`）提交 `8c7a33cb310ab9264594a09ca27e48271585094f` 核实：[Setup 和手动模式界面](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html)、[界面中的保存/测试行为](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js)、[连接探测](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/system.py)、[服务提供方选项和密钥解析](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/llm_provider.py)、[手动请求和书籍预检](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/script.py)、[随项目提供的 LLM 启动器](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/start_llm.js)。

@@ -58,7 +58,7 @@ Configure the member voices first. External TTS can use an ensemble of supported
 
 Only import a recording and voice you have the right to use. The app requires your confirmation, but it does not establish ownership or permission for you.
 
-1. On a speaker card, select **Clone voice → Upload** and choose WAV, MP3, FLAC, or OGG audio.
+1. On a speaker card, select **Clone voice → Upload** and choose WAV, MP3, FLAC, or OGG audio. For a stereo recording, **Audio channel** chooses **Mixed (default)**, **Left**, or **Right**. **Preview first 10 seconds** plays the selected channel; it does not import the clip or start anything, so preview again after changing the channel.
 2. In **Import reference clip**, enter **Exact transcript of the clip**. Transcribe the actual words in the audio, not a summary or a line you want the clone to say later.
 3. Add **Source title**, **Source URL**, and **Rights basis** when available. These are optional provenance fields; keeping them filled in makes later review easier.
 4. Select **I have the right to use this voice** only if that is true, then click **Import**.
@@ -90,6 +90,10 @@ Before starting:
 When it finishes, inspect the descriptions and reference audio. A persona is the character description; a voice is the assigned sound. The **Approve persona**, **Mark persona reviewed**, and **Reject persona** controls are separate from the corresponding voice controls. Use them to record your review accurately.
 
 If generation stops, **Manual persona recovery** lets you choose a **Recovery target**, use **Copy prompt**, and paste **Persona JSON**. **Validate & save** saves the persona; **Validate & resume** also requests continuation. Keep the displayed target and speaker correct, and inspect the result after recovery.
+
+Each persona voice is designed from one of the character's own lines. **Setup → Audio & timing → Voice Design text length (characters)** sets the **Min** and **Max** length of that line (up to 500). Very short lines such as "Okay" make a voice hard to judge and give a weak clone reference; longer lines are cut at a sentence end. When no line fits the range, the nearest shorter line is used. The range applies the next time personas are generated.
+
+To try a different line for one character, open **Design from one of their lines…** on that character's card (state cards list only that state's lines), choose a line, and click **Design**. This reuses the card's existing description without another LLM request. The voice it replaces stays under **Saved candidates** on the same card, where you can use or delete it.
 
 **Suggest LoRA Voices** is a separate LLM-assisted matching tool for downloaded LoRA voices. It uses the same **Apply to** scope. Review the suggestions before **Apply all**; use **Dismiss** to leave them unapplied.
 
@@ -133,5 +137,7 @@ The app retains unsaved voice drafts in the current browser where storage is ava
 Browser drafts are a recovery aid, not a backup. Save script versions and back up the application data, references, adapters, and cast library as described in [[Updates and Backups|Updates-and-Backups]]. Then continue with [[Rendering and Export|Rendering-and-Export]].
 
 ## Sources
+
+The audio channel picker, Voice Design text length and designing from a chosen line were checked against shipped main at `d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb`: [channel picker](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-audio-channels.js), [voice cards and design-from-line](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-core.js), and [Setup help text](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-help.js).
 
 Checked against shipped main commit `8c7a33cb310ab9264594a09ca27e48271585094f`: [voice UI and save behavior](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [reference import UI](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-scripts.js), [reference validation](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/voice_reference_import.py), and [TTS capabilities](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/tts.py).

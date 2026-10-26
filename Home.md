@@ -8,7 +8,7 @@ Turn a book into a multi-voice audiobook, then listen, edit, and export it in yo
 
 **New here? [[Install the app|Installation]] → [[Make your first audiobook|First-Audiobook]].**
 
-Side Story's core workflow has five tabs: **Setup → Script → Voices → Editor → Result**. Start with a short passage and a preset voice. You can add voice design, cloning, LoRA training, and dataset tools when you need them.
+Side Story's core workflow has five tabs: **Setup → Script → Voices → Editor → Result**. The **Workspace** tab shows the selected book, its saved progress, the work currently running and your saved books, and offers short guides with listening checkpoints; opening a guide never starts a job. Start with a short passage and a preset voice. You can add voice design, cloning, LoRA training, and dataset tools when you need them.
 
 ## Start and configure
 
@@ -45,6 +45,6 @@ The **TTS engine** turns that script into audio. Local Qwen3-TTS is included wit
 
 ## About this guide
 
-This wiki documents the Side Story application on `main`, verified against [commit 8c7a33c](https://github.com/on22s/Side-Story/tree/8c7a33cb310ab9264594a09ca27e48271585094f) on 10 October 2026. Guidance was checked against source and UI definitions; installation, GPU rendering, and platform performance were not tested for this documentation update. Newer app versions may change labels or behavior.
+This wiki documents the Side Story application on `main`, verified against [commit 8c7a33c](https://github.com/on22s/Side-Story/tree/8c7a33cb310ab9264594a09ca27e48271585094f) on 10 October 2026. The English pages' sections on features merged from Alexandria Audiobook2 on 26 October 2026 were checked against [commit d72b42d](https://github.com/on22s/Side-Story/tree/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb); each page's Sources section says which parts. Guidance was checked against source and UI definitions; installation, GPU rendering, and platform performance were not tested for this documentation update. Newer app versions may change labels or behavior.
 
 [App repository](https://github.com/on22s/Side-Story) · [README](https://github.com/on22s/Side-Story/blob/main/README.md) · [Report an issue](https://github.com/on22s/Side-Story/issues) · [MIT license](https://github.com/on22s/Side-Story/blob/main/LICENSE)

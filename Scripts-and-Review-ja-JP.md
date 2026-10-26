@@ -80,6 +80,20 @@ Editorの **Text integrity** は脱落・追加・変更を表示し、該当行
 
 Saved Scriptsの **Audit** は保存済みスクリプトの阻害項目と要確認項目を報告します。指摘がなくても試聴や正しい配役の保証にはなりません。
 
+## 本の後半だけを残す
+
+Scriptの **Keep a later part of this book** は、前付けなど読み上げない冒頭部分を現在の保存済みスクリプトから取り除きます。**Find the first entry to keep** で探して項目を選び、**Preview scope** を実行します。プレビューは変更前に原文の語、チャンク境界、声、保存済み音声を確認します。**Apply reviewed scope** は影響のない声、音声、テイク履歴を保ったまま適用し、元の原文はディスクに残ります。**Undo scope change** で元に戻し、**Discard undo; keep current scope** で確定します。
+
+## 登場人物の識別を確認する
+
+Scriptの **Review character identities and source quotes** では、繰り返し出る名前、別名、紛らわしい人物を、今後のスクリプト生成用に配役を更新する前に確認します。承認済みの本文、声、音声は変わりません。**Load or reload character review** の後：
+
+- **Merge selected** で統合します。**When merging selected characters, keep** で残す人物を選び、他は退役します。
+- **Split selected character** で1人を分けます。新しい人物名を入力し、承認前に裏付けとなる原文の引用を付けます。**Give both split characters new identities** を有効にすると、元の識別を片方に残さず退役させます。
+- 残りは **Retire selected**、**Add character**、**Import an exported roster** で対応します。取り込んだ識別と引用はすべてこの本と照らして確認します。
+
+最後に **Review draft changes** を確認し、**I reviewed the character identities and quote locations.** にチェックして **Approve reviewed roster** を押します。その後に編集すると確認は解除されます。**Undo last approval** は直前の承認を戻し、**Export approved roster** は再利用用に保存します。
+
 ## 保存と読み込み
 
 **Saved Scripts** で名前を付けて **Save Current** を押します。現在の注釈付きスクリプトと、存在する場合は声設定を保存します。**voices** バッジは声設定付きです。別版は別名にしてください。同名保存は置き換えで、単冊保存には下記バッチ処理の衝突選択肢はありません。
@@ -102,9 +116,11 @@ Saved Scriptsの **Audit** は保存済みスクリプトの阻害項目と要�
 
 ## 現行mainの追加設定
 
-**Step 2: text per request (characters)** と **Step 3: text per request (characters)** は独立した文字数目標です。0は既存の行数方式を保持します。正数は全文項目を分割せずまとめ、周辺文脈とプロンプトを目標文字数には含めません。モデルの文脈／回答枠に合わせて小さくなる場合があり、単一項目が目標を超える場合もあります。大きな値はモデルの文脈上限を増やしません。設定変更でチェックポイントが非互換になる場合があります。詳しくは[公開の設定説明（英語）](https://github.com/on22s/Side-Story/blob/840d08cd20306f347950c6cd25deadf3bd69b654/docs/features/three-pass-request-sizing.md)を参照してください。
+以下の設定は **Setup → Script strategy** にあります。**Step 2: text per request (characters)** と **Step 3: text per request (characters)** は独立した文字数目標です。0は既存の行数方式を保持します。正数は全文項目を分割せずまとめ、周辺文脈とプロンプトを目標文字数には含めません。モデルの文脈／回答枠に合わせて小さくなる場合があり、単一項目が目標を超える場合もあります。大きな値はモデルの文脈上限を増やしません。設定変更でチェックポイントが非互換になる場合があります。詳しくは[公開の設定説明（英語）](https://github.com/on22s/Side-Story/blob/840d08cd20306f347950c6cd25deadf3bd69b654/docs/features/three-pass-request-sizing.md)を参照してください。
 
 **Step 1: model output format** は *Full text*（既定）か *Compact labels*（試験的）です。後者は番号付きの文にラベルだけを返させ、使えない回答のチャンクは全文方式に戻ります。引用符で決まらないチャンクだけに影響します。**Step 3: extra text around each request** は読み方指示の要求に加える読み取り専用の前後文です（片側0〜1,000,000文字、既定0）。Step 3は同じ要求内の行を重複送信しなくなりました。4,000文字で品質向上は測定されなかったため、試験以外は0のままにします。20,000文字を超える値にはモデルのcontext長が必要です。
+
+**Step 3: delivery notes** は **Current notes**（既定）か、3つの試験的モードです。試験的モードは、各行が直前の行にどう応じるかと、行間の無音になる間（ため、言いかけ、言いよどみ）もモデルに指示させます。既定は無効で、ブラインド試聴で評価中です。既定のStep 3プロンプトプリセットが必要です。変更すると未完了の本は再開ではなくやり直しになります。
 
 Scriptタブの **Preserve source words** は原文の語を順番どおり注釈とレビューで保持し、語が変わったスクリプトの公開や変更されたチャンクの音声化を拒否します。数字や記号は後の音声準備で展開される場合があります。既定は無効です。[原文保持ポリシー（英語）](https://github.com/on22s/Side-Story/blob/main/docs/literal_source_policy.md)を参照してください。
 
@@ -113,5 +129,7 @@ Scriptタブの **Preserve source words** は原文の語を順番どおり注�
 次へ：[[声|Voices-ja-JP]] → [[音声生成と書き出し|Rendering-and-Export-ja-JP]]
 
 ## 参照元
+
+Script strategyの設定、範囲の変更、登場人物の確認は `d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb` で確認：[ScriptとSetupの操作](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/index.html)、[説明文](https://github.com/on22s/Side-Story/blob/d72b42dc95a3430006c4e2d0907ef6fa0f0b27eb/app/static/js/app-help.js)。
 
 英語版の確認元（元の確認リビジョンを保持）： `8c7a33cb310ab9264594a09ca27e48271585094f`: [Script controls](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/index.html#L1469-L1744), [generation and recovery UI](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/static/js/app-core.js), [save and load behavior](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/routers/scripts_library.py), and [source comparison](https://github.com/on22s/Side-Story/blob/8c7a33cb310ab9264594a09ca27e48271585094f/app/merge_integrity.py).
